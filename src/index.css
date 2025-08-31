@@ -8,35 +8,56 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Luxury Fashion Brand Colors */
+    --background: 35 20% 98%;
+    --foreground: 320 25% 8%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 35 25% 97%;
+    --card-foreground: 320 25% 8%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 35 25% 97%;
+    --popover-foreground: 320 25% 8%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Rose Gold Primary */
+    --primary: 15 65% 65%;
+    --primary-foreground: 35 25% 97%;
+    --primary-glow: 15 85% 75%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Deep Purple Secondary */
+    --secondary: 280 35% 25%;
+    --secondary-foreground: 35 25% 97%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Elegant Muted Tones */
+    --muted: 35 15% 92%;
+    --muted-foreground: 320 15% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Luxury Accent */
+    --accent: 280 45% 35%;
+    --accent-foreground: 35 25% 97%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 35 25% 97%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 35 12% 88%;
+    --input: 35 12% 88%;
+    --ring: 15 65% 65%;
 
-    --radius: 0.5rem;
+    /* Design System Tokens */
+    --radius: 0.75rem;
+    
+    /* Custom Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(15 65% 65%) 0%, hsl(280 45% 35%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(35 25% 97%) 0%, hsl(35 15% 92%) 100%);
+    --gradient-accent: linear-gradient(90deg, hsl(15 85% 75%) 0%, hsl(15 65% 65%) 100%);
+    
+    /* Luxury Shadows */
+    --shadow-luxury: 0 20px 60px -12px hsl(15 65% 65% / 0.25);
+    --shadow-card: 0 10px 30px -5px hsl(320 25% 8% / 0.1);
+    --shadow-glow: 0 0 40px hsl(15 85% 75% / 0.4);
+    
+    /* Smooth Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     --sidebar-background: 0 0% 98%;
 
@@ -101,5 +122,83 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
   }
+}
+
+@layer components {
+  /* Luxury Button Variants */
+  .btn-hero {
+    @apply bg-gradient-to-r from-primary to-accent text-primary-foreground font-semibold px-8 py-4 rounded-xl;
+    @apply hover:shadow-luxury hover:scale-105 active:scale-95;
+    @apply transition-all duration-300 ease-out;
+    background: var(--gradient-hero);
+    box-shadow: var(--shadow-luxury);
+  }
+  
+  .btn-luxury {
+    @apply bg-gradient-to-r from-primary-glow to-primary text-primary-foreground font-medium px-6 py-3 rounded-lg;
+    @apply hover:shadow-glow hover:scale-102 active:scale-98;
+    transition: var(--transition-smooth);
+    background: var(--gradient-accent);
+  }
+  
+  /* Product Card Styles */
+  .product-card {
+    @apply bg-card rounded-2xl overflow-hidden;
+    @apply hover:shadow-luxury hover:-translate-y-2 hover:scale-102;
+    @apply transition-all duration-500 ease-out;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+  }
+  
+  /* Hero Section */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  /* Animations */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .shadow-luxury {
+    box-shadow: var(--shadow-luxury);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-10px) rotate(1deg); }
+  66% { transform: translateY(5px) rotate(-1deg); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px hsl(15 65% 65% / 0.3); }
+  to { box-shadow: 0 0 40px hsl(15 85% 75% / 0.6); }
 }
