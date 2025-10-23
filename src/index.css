@@ -204,24 +204,7 @@ All colors MUST be HSL.
 }
 
 /* Portfolio Page Styles */
-.portfolio-vertical-text {
-  writing-mode: vertical-lr;
-  text-orientation: upright;
-  letter-spacing: 0.3em;
-}
-
-/* Slide down animation for portfolio images */
-@keyframes slide-down {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-slide-down {
-  animation: slide-down 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+.portfolio-page .writing-mode-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
 }
