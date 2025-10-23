@@ -121,7 +121,7 @@ const Portfolio = () => {
                     <CollapsibleTrigger className="w-full">
                       <div className="py-8 flex items-center gap-6 hover:bg-muted/10 transition-colors cursor-pointer group">
                         {/* Project Number */}
-                        <div className="text-4xl md:text-5xl font-light text-muted-foreground/40 min-w-[80px] md:min-w-[100px]">
+                        <div className="text-3xl md:text-4xl font-light text-muted-foreground/40 min-w-[60px] md:min-w-[80px]">
                           {project.number}
                         </div>
 
@@ -145,33 +145,46 @@ const Portfolio = () => {
                     </CollapsibleTrigger>
 
                     <CollapsibleContent>
-                      <div className="pb-8 pl-6 md:pl-32">
-                        {/* Project Image with slide-down animation */}
-                        <div className="relative aspect-video mb-6 overflow-hidden rounded-lg animate-slide-down">
-                          <img
-                            src={project.imageUrl}
-                            alt={project.title}
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
+                      <div className="pb-8">
+                        {/* Expanded Layout: Vertical Text on Left, Image + Content on Right */}
+                        <div className="flex gap-0 items-start">
+                          {/* Left Side: Vertical Category */}
+                          <div className="hidden md:flex items-start pt-8 min-w-[80px]">
+                            <div className="portfolio-vertical-text text-xs tracking-[0.3em] text-muted-foreground uppercase">
+                              {project.category}
+                            </div>
+                          </div>
 
-                        {/* Project Titles Below Image */}
-                        <div className="max-w-3xl mb-6">
-                          <h3 className="text-2xl md:text-3xl font-medium mb-2">
-                            {project.title}
-                          </h3>
-                          <p className="text-base md:text-lg text-muted-foreground">
-                            {project.subtitle}
-                          </p>
-                        </div>
+                          {/* Right Side: Image and Titles */}
+                          <div className="flex-1 pl-6 md:pl-12">
+                            {/* Project Image with slide-down animation */}
+                            <div className="relative aspect-video mb-6 overflow-hidden rounded-lg animate-slide-down">
+                              <img
+                                src={project.imageUrl}
+                                alt={project.title}
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
 
-                        {/* Learn More Link */}
-                        <a
-                          href={project.learnMoreUrl}
-                          className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors underline"
-                        >
-                          Learn more
-                        </a>
+                            {/* Project Titles Below Image */}
+                            <div className="mb-6">
+                              <h3 className="text-2xl md:text-3xl font-medium mb-2">
+                                {project.title}
+                              </h3>
+                              <p className="text-base md:text-lg text-muted-foreground">
+                                {project.subtitle}
+                              </p>
+                            </div>
+
+                            {/* Learn More Link */}
+                            <a
+                              href={project.learnMoreUrl}
+                              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors underline"
+                            >
+                              See More →
+                            </a>
+                          </div>
+                        </div>
                       </div>
                     </CollapsibleContent>
                   </div>
