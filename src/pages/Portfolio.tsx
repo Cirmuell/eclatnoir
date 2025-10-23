@@ -1,0 +1,182 @@
+import { useState } from 'react';
+import { ChevronRight } from 'lucide-react';
+import { Header } from '@/components/Header';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+
+interface Project {
+  id: string;
+  number: string;
+  category: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  imageUrl: string;
+  learnMoreUrl: string;
+}
+
+const projects: Project[] = [
+  {
+    id: '1',
+    number: '01',
+    category: 'FILMMAKING',
+    title: 'UN Women | stories from the ground',
+    subtitle: 'tales of tea and tenacity // impact film',
+    description: 'A powerful documentary showcasing the resilience and strength of women working in tea plantations, highlighting their daily struggles and triumphs in building sustainable communities.',
+    imageUrl: '/placeholder.svg',
+    learnMoreUrl: '#',
+  },
+  {
+    id: '2',
+    number: '02',
+    category: 'FILMMAKING',
+    title: 'Redbird Aviation | beyond the runway',
+    subtitle: 'voices above the clouds // brand film',
+    description: 'An inspiring brand film capturing the essence of modern aviation, featuring intimate stories from pilots and crew members who navigate the skies with passion and precision.',
+    imageUrl: '/placeholder.svg',
+    learnMoreUrl: '#',
+  },
+  {
+    id: '3',
+    number: '03',
+    category: 'FILMMAKING',
+    title: 'Campo Viejo Wines x IAF',
+    subtitle: 'corks, conversations, & culture // after film',
+    description: 'A celebration of Spanish wine culture, exploring the intersection of tradition and innovation through conversations with winemakers and cultural enthusiasts.',
+    imageUrl: '/placeholder.svg',
+    learnMoreUrl: '#',
+  },
+];
+
+const Portfolio = () => {
+  const [openItem, setOpenItem] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<'films' | 'photography' | 'branding'>('films');
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Header cartItemCount={0} onCartClick={() => {}} />
+      
+      <main className="portfolio-page">
+        {/* Page Title */}
+        <section className="py-20 bg-gradient-to-b from-background to-muted/20">
+          <div className="container mx-auto px-4">
+            <h1 className="text-6xl md:text-8xl font-serif text-center mb-16">
+              Projects
+            </h1>
+
+            {/* Category Tabs */}
+            <nav className="flex justify-center items-center gap-12 mb-8">
+              <button
+                onClick={() => setActiveTab('films')}
+                className={`text-lg font-medium pb-2 transition-all ${
+                  activeTab === 'films'
+                    ? 'text-foreground border-b-2 border-foreground'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                Films
+              </button>
+              <button
+                onClick={() => setActiveTab('photography')}
+                className={`text-lg font-medium pb-2 transition-all ${
+                  activeTab === 'photography'
+                    ? 'text-foreground border-b-2 border-foreground'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                Photography
+              </button>
+              <button
+                onClick={() => setActiveTab('branding')}
+                className={`text-lg font-medium pb-2 transition-all ${
+                  activeTab === 'branding'
+                    ? 'text-foreground border-b-2 border-foreground'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                Branding
+              </button>
+            </nav>
+          </div>
+        </section>
+
+        {/* Projects List */}
+        <section className="py-12">
+          <div className="container mx-auto px-4 max-w-7xl">
+            <div className="space-y-0">
+              {projects.map((project) => (
+                <Collapsible
+                  key={project.id}
+                  open={openItem === project.id}
+                  onOpenChange={(isOpen) => setOpenItem(isOpen ? project.id : null)}
+                >
+                  <div className="border-t border-border/30">
+                    <CollapsibleTrigger className="w-full">
+                      <div className="py-12 flex items-center gap-8 hover:bg-muted/10 transition-colors cursor-pointer group">
+                        {/* Project Number */}
+                        <div className="text-6xl md:text-8xl font-light text-muted-foreground/40 min-w-[120px] md:min-w-[180px]">
+                          {project.number}
+                        </div>
+
+                        {/* Vertical Category Text */}
+                        <div className="hidden md:block">
+                          <div className="writing-mode-vertical text-xs tracking-[0.3em] text-muted-foreground uppercase">
+                            {project.category}
+                          </div>
+                        </div>
+
+                        {/* Project Info */}
+                        <div className="flex-1 text-left">
+                          <h2 className="text-2xl md:text-4xl font-medium mb-2 group-hover:text-primary transition-colors">
+                            {project.title}
+                          </h2>
+                          <p className="text-sm md:text-base text-muted-foreground">
+                            {project.subtitle}
+                          </p>
+                        </div>
+                      </div>
+                    </CollapsibleTrigger>
+
+                    <CollapsibleContent>
+                      <div className="pb-12 pl-8 md:pl-48 animate-fade-in">
+                        {/* Project Image */}
+                        <div className="relative aspect-video mb-8 overflow-hidden rounded-lg">
+                          <img
+                            src={project.imageUrl}
+                            alt={project.title}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+
+                        {/* Project Description */}
+                        <div className="max-w-3xl">
+                          <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
+                            {project.description}
+                          </p>
+
+                          {/* Learn More Link */}
+                          <a
+                            href={project.learnMoreUrl}
+                            className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors group/link"
+                          >
+                            <span className="font-medium">See More</span>
+                            <ChevronRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
+                          </a>
+                        </div>
+                      </div>
+                    </CollapsibleContent>
+                  </div>
+                </Collapsible>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+};
+
+export default Portfolio;
