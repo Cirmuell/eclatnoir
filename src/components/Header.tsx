@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ShoppingBag, Menu, X, Search, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+import { ThemeToggle } from './ThemeToggle';
 
 interface HeaderProps {
   cartItemCount: number;
@@ -48,6 +49,7 @@ export const Header = ({ cartItemCount, onCartClick }: HeaderProps) => {
             <Button variant="ghost" size="icon" className="hidden sm:flex">
               <Heart className="h-5 w-5" />
             </Button>
+            <ThemeToggle />
             <Button 
               variant="ghost" 
               size="icon" 

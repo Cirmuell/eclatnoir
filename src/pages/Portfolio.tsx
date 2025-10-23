@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { ChevronRight } from 'lucide-react';
 import { Header } from '@/components/Header';
 import {
   Collapsible,
@@ -13,7 +12,6 @@ interface Project {
   category: string;
   title: string;
   subtitle: string;
-  description: string;
   imageUrl: string;
   learnMoreUrl: string;
 }
@@ -25,7 +23,6 @@ const projects: Project[] = [
     category: 'FILMMAKING',
     title: 'UN Women | stories from the ground',
     subtitle: 'tales of tea and tenacity // impact film',
-    description: 'A powerful documentary showcasing the resilience and strength of women working in tea plantations, highlighting their daily struggles and triumphs in building sustainable communities.',
     imageUrl: '/placeholder.svg',
     learnMoreUrl: '#',
   },
@@ -35,7 +32,6 @@ const projects: Project[] = [
     category: 'FILMMAKING',
     title: 'Redbird Aviation | beyond the runway',
     subtitle: 'voices above the clouds // brand film',
-    description: 'An inspiring brand film capturing the essence of modern aviation, featuring intimate stories from pilots and crew members who navigate the skies with passion and precision.',
     imageUrl: '/placeholder.svg',
     learnMoreUrl: '#',
   },
@@ -45,7 +41,6 @@ const projects: Project[] = [
     category: 'FILMMAKING',
     title: 'Campo Viejo Wines x IAF',
     subtitle: 'corks, conversations, & culture // after film',
-    description: 'A celebration of Spanish wine culture, exploring the intersection of tradition and innovation through conversations with winemakers and cultural enthusiasts.',
     imageUrl: '/placeholder.svg',
     learnMoreUrl: '#',
   },
@@ -71,33 +66,42 @@ const Portfolio = () => {
             <nav className="flex justify-center items-center gap-12 mb-8">
               <button
                 onClick={() => setActiveTab('films')}
-                className={`text-lg font-medium pb-2 transition-all ${
+                className={`text-lg font-medium pb-2 transition-all relative ${
                   activeTab === 'films'
-                    ? 'text-foreground border-b-2 border-foreground'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'text-foreground'
+                    : 'text-muted-foreground/50 hover:text-foreground/70'
                 }`}
               >
                 Films
+                {activeTab === 'films' && (
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-foreground/60 to-transparent" />
+                )}
               </button>
               <button
                 onClick={() => setActiveTab('photography')}
-                className={`text-lg font-medium pb-2 transition-all ${
+                className={`text-lg font-medium pb-2 transition-all relative ${
                   activeTab === 'photography'
-                    ? 'text-foreground border-b-2 border-foreground'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'text-foreground'
+                    : 'text-muted-foreground/50 hover:text-foreground/70'
                 }`}
               >
                 Photography
+                {activeTab === 'photography' && (
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-foreground/60 to-transparent" />
+                )}
               </button>
               <button
                 onClick={() => setActiveTab('branding')}
-                className={`text-lg font-medium pb-2 transition-all ${
+                className={`text-lg font-medium pb-2 transition-all relative ${
                   activeTab === 'branding'
-                    ? 'text-foreground border-b-2 border-foreground'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'text-foreground'
+                    : 'text-muted-foreground/50 hover:text-foreground/70'
                 }`}
               >
                 Branding
+                {activeTab === 'branding' && (
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-foreground/60 to-transparent" />
+                )}
               </button>
             </nav>
           </div>
@@ -115,25 +119,25 @@ const Portfolio = () => {
                 >
                   <div className="border-t border-border/30">
                     <CollapsibleTrigger className="w-full">
-                      <div className="py-12 flex items-center gap-8 hover:bg-muted/10 transition-colors cursor-pointer group">
+                      <div className="py-8 flex items-center gap-6 hover:bg-muted/10 transition-colors cursor-pointer group">
                         {/* Project Number */}
-                        <div className="text-6xl md:text-8xl font-light text-muted-foreground/40 min-w-[120px] md:min-w-[180px]">
+                        <div className="text-4xl md:text-5xl font-light text-muted-foreground/40 min-w-[80px] md:min-w-[100px]">
                           {project.number}
                         </div>
 
                         {/* Vertical Category Text */}
-                        <div className="hidden md:block">
-                          <div className="writing-mode-vertical text-xs tracking-[0.3em] text-muted-foreground uppercase">
+                        <div className="hidden md:flex items-center h-full">
+                          <div className="portfolio-vertical-text text-xs tracking-[0.3em] text-muted-foreground uppercase">
                             {project.category}
                           </div>
                         </div>
 
                         {/* Project Info */}
                         <div className="flex-1 text-left">
-                          <h2 className="text-2xl md:text-4xl font-medium mb-2 group-hover:text-primary transition-colors">
+                          <h2 className="text-xl md:text-2xl font-medium mb-1 group-hover:text-primary transition-colors">
                             {project.title}
                           </h2>
-                          <p className="text-sm md:text-base text-muted-foreground">
+                          <p className="text-xs md:text-sm text-muted-foreground">
                             {project.subtitle}
                           </p>
                         </div>
@@ -141,9 +145,9 @@ const Portfolio = () => {
                     </CollapsibleTrigger>
 
                     <CollapsibleContent>
-                      <div className="pb-12 pl-8 md:pl-48 animate-fade-in">
-                        {/* Project Image */}
-                        <div className="relative aspect-video mb-8 overflow-hidden rounded-lg">
+                      <div className="pb-8 pl-6 md:pl-32">
+                        {/* Project Image with slide-down animation */}
+                        <div className="relative aspect-video mb-6 overflow-hidden rounded-lg animate-slide-down">
                           <img
                             src={project.imageUrl}
                             alt={project.title}
@@ -151,21 +155,23 @@ const Portfolio = () => {
                           />
                         </div>
 
-                        {/* Project Description */}
-                        <div className="max-w-3xl">
-                          <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-                            {project.description}
+                        {/* Project Titles Below Image */}
+                        <div className="max-w-3xl mb-6">
+                          <h3 className="text-2xl md:text-3xl font-medium mb-2">
+                            {project.title}
+                          </h3>
+                          <p className="text-base md:text-lg text-muted-foreground">
+                            {project.subtitle}
                           </p>
-
-                          {/* Learn More Link */}
-                          <a
-                            href={project.learnMoreUrl}
-                            className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors group/link"
-                          >
-                            <span className="font-medium">See More</span>
-                            <ChevronRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
-                          </a>
                         </div>
+
+                        {/* Learn More Link */}
+                        <a
+                          href={project.learnMoreUrl}
+                          className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors underline"
+                        >
+                          Learn more
+                        </a>
                       </div>
                     </CollapsibleContent>
                   </div>
