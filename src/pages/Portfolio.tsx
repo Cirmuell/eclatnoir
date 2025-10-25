@@ -142,19 +142,22 @@ const Portfolio = () => {
 
                     <CollapsibleContent>
                       <div className="pb-12 pl-8 md:pl-48 animate-fade-in">
-                        {/* Project Image */}
-                        <div className="relative aspect-video mb-8 overflow-hidden rounded-lg">
-                          <img
-                            src={project.imageUrl}
-                            alt={project.title}
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-
-                        {/* Project Description */}
                         <div className="max-w-3xl">
-                          <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-                            {project.description}
+                          {/* Project Image */}
+                          <div className="relative aspect-video mb-6 overflow-hidden rounded-lg">
+                            <img
+                              src={project.imageUrl}
+                              alt={project.title}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+
+                          {/* Title and Subtitle below image */}
+                          <h3 className="text-2xl md:text-3xl font-medium mb-2">
+                            {project.title}
+                          </h3>
+                          <p className="text-sm md:text-base text-muted-foreground mb-6">
+                            {project.subtitle}
                           </p>
 
                           {/* Learn More Link */}
