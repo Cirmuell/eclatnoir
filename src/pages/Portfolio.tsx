@@ -141,10 +141,18 @@ const Portfolio = () => {
                     </CollapsibleTrigger>
 
                     <CollapsibleContent>
-                      <div className="pb-12 pl-8 md:pl-48 animate-fade-in">
-                        <div className="max-w-3xl">
-                          {/* Project Image */}
-                          <div className="relative aspect-video mb-6 overflow-hidden rounded-lg">
+                      <div className="pb-12 grid grid-cols-[auto_1fr] gap-8 items-start">
+                        {/* Vertical Category Text */}
+                        <div className="hidden md:block pl-8">
+                          <div className="writing-mode-vertical text-xs tracking-[0.3em] text-muted-foreground uppercase">
+                            {project.category}
+                          </div>
+                        </div>
+
+                        {/* Image and Content */}
+                        <div className="pr-4">
+                          {/* Project Image with slide-down animation */}
+                          <div className="relative aspect-video mb-6 overflow-hidden rounded-lg animate-slide-down">
                             <img
                               src={project.imageUrl}
                               alt={project.title}
