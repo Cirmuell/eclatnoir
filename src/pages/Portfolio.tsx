@@ -120,16 +120,24 @@ const Portfolio = () => {
                         <div className="text-6xl md:text-8xl font-light text-muted-foreground/40 min-w-[120px] md:min-w-[180px]">
                           {project.number}
                         </div>
+                      </div>
+                    </CollapsibleTrigger>
 
-                        {/* Vertical Category Text */}
-                        <div className="hidden md:block">
-                          <div className="writing-mode-vertical text-xs tracking-[0.3em] text-muted-foreground uppercase">
-                            {project.category}
-                          </div>
+                    <div className={`grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 items-start ${openItem === project.id ? 'animate-slide-down' : ''}`}>
+                      {/* Empty space for number alignment */}
+                      <div />
+                      
+                      {/* Vertical Category Text */}
+                      <div className="hidden md:flex justify-center pt-12">
+                        <div className="writing-mode-vertical text-xs tracking-[0.3em] text-muted-foreground uppercase">
+                          {project.category}
                         </div>
+                      </div>
 
-                        {/* Project Info */}
-                        <div className="flex-1 text-left">
+                      {/* Project Info and Image */}
+                      <div className="flex flex-col items-center pt-12">
+                        {/* Title and Subtitle */}
+                        <div className="w-full max-w-3xl text-center mb-6">
                           <h2 className="text-2xl md:text-4xl font-medium mb-2 group-hover:text-primary transition-colors">
                             {project.title}
                           </h2>
@@ -137,48 +145,33 @@ const Portfolio = () => {
                             {project.subtitle}
                           </p>
                         </div>
-                      </div>
-                    </CollapsibleTrigger>
 
-                    <CollapsibleContent>
-                      <div className="pb-12 grid grid-cols-[auto_1fr] gap-8 items-start">
-                        {/* Vertical Category Text */}
-                        <div className="hidden md:block pl-8">
-                          <div className="writing-mode-vertical text-xs tracking-[0.3em] text-muted-foreground uppercase">
-                            {project.category}
+                        {/* Expanded Content */}
+                        <CollapsibleContent>
+                          <div className="w-full max-w-3xl">
+                            {/* Project Image */}
+                            <div className="relative aspect-video mb-6 overflow-hidden rounded-lg animate-slide-down">
+                              <img
+                                src={project.imageUrl}
+                                alt={project.title}
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+
+                            {/* Learn More Link */}
+                            <div className="text-center">
+                              <a
+                                href={project.learnMoreUrl}
+                                className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors group/link"
+                              >
+                                <span className="font-medium">See More</span>
+                                <ChevronRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
+                              </a>
+                            </div>
                           </div>
-                        </div>
-
-                        {/* Image and Content */}
-                        <div className="pr-4">
-                          {/* Project Image with slide-down animation */}
-                          <div className="relative aspect-video mb-6 overflow-hidden rounded-lg animate-slide-down">
-                            <img
-                              src={project.imageUrl}
-                              alt={project.title}
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-
-                          {/* Title and Subtitle below image */}
-                          <h3 className="text-2xl md:text-3xl font-medium mb-2">
-                            {project.title}
-                          </h3>
-                          <p className="text-sm md:text-base text-muted-foreground mb-6">
-                            {project.subtitle}
-                          </p>
-
-                          {/* Learn More Link */}
-                          <a
-                            href={project.learnMoreUrl}
-                            className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors group/link"
-                          >
-                            <span className="font-medium">See More</span>
-                            <ChevronRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
-                          </a>
-                        </div>
+                        </CollapsibleContent>
                       </div>
-                    </CollapsibleContent>
+                    </div>
                   </div>
                 </Collapsible>
               ))}
