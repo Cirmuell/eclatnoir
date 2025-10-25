@@ -114,22 +114,23 @@ const Portfolio = () => {
                   onOpenChange={(isOpen) => setOpenItem(isOpen ? project.id : null)}
                 >
                   <div className="border-t border-border/30">
-                    <CollapsibleTrigger className="w-full">
-                      <div className="py-12 flex items-center gap-8 hover:bg-muted/10 transition-colors cursor-pointer group">
+                    {/* 3-Grid System: Number | Vertical Text | Title + Subtitle */}
+                    <div className="py-12 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 hover:bg-muted/10 transition-colors">
+                      <CollapsibleTrigger className="contents group cursor-pointer">
                         {/* Project Number */}
-                        <div className="text-6xl md:text-8xl font-light text-muted-foreground/40 min-w-[120px] md:min-w-[180px]">
+                        <div className="text-6xl md:text-8xl font-light text-muted-foreground/40">
                           {project.number}
                         </div>
 
-                        {/* Vertical Category Text */}
-                        <div className="hidden md:block">
+                        {/* Vertical Category Text - Center Aligned */}
+                        <div className="hidden md:flex items-center justify-center">
                           <div className="writing-mode-vertical text-xs tracking-[0.3em] text-muted-foreground uppercase">
                             {project.category}
                           </div>
                         </div>
 
                         {/* Project Info */}
-                        <div className="flex-1 text-left">
+                        <div className="text-left">
                           <h2 className="text-2xl md:text-4xl font-medium mb-2 group-hover:text-primary transition-colors">
                             {project.title}
                           </h2>
@@ -137,36 +138,19 @@ const Portfolio = () => {
                             {project.subtitle}
                           </p>
                         </div>
-                      </div>
-                    </CollapsibleTrigger>
+                      </CollapsibleTrigger>
 
-                    <CollapsibleContent>
-                      <div className="pb-12 grid grid-cols-[auto_1fr] gap-8 items-start">
-                        {/* Vertical Category Text */}
-                        <div className="hidden md:block pl-8">
-                          <div className="writing-mode-vertical text-xs tracking-[0.3em] text-muted-foreground uppercase">
-                            {project.category}
-                          </div>
-                        </div>
-
-                        {/* Image and Content */}
-                        <div className="pr-4">
-                          {/* Project Image with slide-down animation */}
-                          <div className="relative aspect-video mb-6 overflow-hidden rounded-lg animate-slide-down">
+                      {/* Expanded Content - Image slides down and pushes Title + Subtitle */}
+                      <CollapsibleContent className="col-start-3 col-span-1">
+                        <div className="animate-slide-down">
+                          {/* Project Image */}
+                          <div className="relative aspect-video mb-6 overflow-hidden rounded-lg">
                             <img
                               src={project.imageUrl}
                               alt={project.title}
                               className="w-full h-full object-cover"
                             />
                           </div>
-
-                          {/* Title and Subtitle below image */}
-                          <h3 className="text-2xl md:text-3xl font-medium mb-2">
-                            {project.title}
-                          </h3>
-                          <p className="text-sm md:text-base text-muted-foreground mb-6">
-                            {project.subtitle}
-                          </p>
 
                           {/* Learn More Link */}
                           <a
@@ -177,8 +161,8 @@ const Portfolio = () => {
                             <ChevronRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
                           </a>
                         </div>
-                      </div>
-                    </CollapsibleContent>
+                      </CollapsibleContent>
+                    </div>
                   </div>
                 </Collapsible>
               ))}
