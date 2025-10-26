@@ -130,11 +130,17 @@ const Portfolio = () => {
 
                       {/* Third Column: Trigger + Expanded Content */}
                       <div className="text-left">
-                        <CollapsibleTrigger className="w-full text-left group cursor-pointer">
-                          <h2 className="text-2xl md:text-4xl font-medium mb-2 group-hover:text-primary transition-colors">
-                            {project.title}
-                          </h2>
-                        </CollapsibleTrigger>
+                        {/* Trigger - Only visible when collapsed */}
+                        {openItem !== project.id && (
+                          <CollapsibleTrigger className="w-full text-left group cursor-pointer">
+                            <h2 className="text-2xl md:text-4xl font-medium mb-2 group-hover:text-primary transition-colors">
+                              {project.title}
+                            </h2>
+                            <p className="text-sm md:text-base text-muted-foreground">
+                              {project.subtitle}
+                            </p>
+                          </CollapsibleTrigger>
+                        )}
 
                         {/* Expanded Content - Image and Title + Subtitle slide down together */}
                         <CollapsibleContent>
