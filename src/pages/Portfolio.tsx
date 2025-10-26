@@ -114,54 +114,59 @@ const Portfolio = () => {
                   onOpenChange={(isOpen) => setOpenItem(isOpen ? project.id : null)}
                 >
                   <div className="border-t border-border/30">
-                    {/* 3-Grid System: Number | Vertical Text | Title + Subtitle */}
+                    {/* 3-Grid System: Number | Vertical Text | Trigger */}
                     <div className="py-12 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 hover:bg-muted/10 transition-colors">
-                      <CollapsibleTrigger className="contents group cursor-pointer">
-                        {/* Project Number */}
-                        <div className="text-6xl md:text-8xl font-light text-muted-foreground/40">
-                          {project.number}
-                        </div>
+                      {/* Project Number */}
+                      <div className="text-6xl md:text-8xl font-light text-muted-foreground/40">
+                        {project.number}
+                      </div>
 
-                        {/* Vertical Category Text - Center Aligned */}
-                        <div className="hidden md:flex items-center justify-center">
-                          <div className="writing-mode-vertical text-xs tracking-[0.3em] text-muted-foreground uppercase">
-                            {project.category}
-                          </div>
+                      {/* Vertical Category Text - Center Aligned */}
+                      <div className="hidden md:flex items-center justify-center">
+                        <div className="writing-mode-vertical text-xs tracking-[0.3em] text-muted-foreground uppercase">
+                          {project.category}
                         </div>
+                      </div>
 
-                        {/* Project Info */}
-                        <div className="text-left">
+                      {/* Third Column: Trigger + Expanded Content */}
+                      <div className="text-left">
+                        <CollapsibleTrigger className="w-full text-left group cursor-pointer">
                           <h2 className="text-2xl md:text-4xl font-medium mb-2 group-hover:text-primary transition-colors">
                             {project.title}
                           </h2>
-                          <p className="text-sm md:text-base text-muted-foreground">
-                            {project.subtitle}
-                          </p>
-                        </div>
-                      </CollapsibleTrigger>
+                        </CollapsibleTrigger>
 
-                      {/* Expanded Content - Image slides down and pushes Title + Subtitle */}
-                      <CollapsibleContent className="col-start-3 col-span-1">
-                        <div className="animate-slide-down">
-                          {/* Project Image */}
-                          <div className="relative aspect-video mb-6 overflow-hidden rounded-lg">
-                            <img
-                              src={project.imageUrl}
-                              alt={project.title}
-                              className="w-full h-full object-cover"
-                            />
+                        {/* Expanded Content - Image and Title + Subtitle slide down together */}
+                        <CollapsibleContent>
+                          <div className="animate-slide-down">
+                            {/* Project Image */}
+                            <div className="relative aspect-video mb-6 overflow-hidden rounded-lg">
+                              <img
+                                src={project.imageUrl}
+                                alt={project.title}
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+
+                            {/* Title and Subtitle below image */}
+                            <h3 className="text-2xl md:text-4xl font-medium mb-2">
+                              {project.title}
+                            </h3>
+                            <p className="text-sm md:text-base text-muted-foreground mb-6">
+                              {project.subtitle}
+                            </p>
+
+                            {/* Learn More Link */}
+                            <a
+                              href={project.learnMoreUrl}
+                              className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors group/link"
+                            >
+                              <span className="font-medium">See More</span>
+                              <ChevronRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
+                            </a>
                           </div>
-
-                          {/* Learn More Link */}
-                          <a
-                            href={project.learnMoreUrl}
-                            className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors group/link"
-                          >
-                            <span className="font-medium">See More</span>
-                            <ChevronRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
-                          </a>
-                        </div>
-                      </CollapsibleContent>
+                        </CollapsibleContent>
+                      </div>
                     </div>
                   </div>
                 </Collapsible>
