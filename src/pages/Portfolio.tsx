@@ -115,15 +115,19 @@ const Portfolio = () => {
                 >
                   <div className="border-t border-border/30">
                     {/* 3-Grid System: Number | Vertical Text | Trigger */}
-                    <div className="py-12 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 hover:bg-muted/10 transition-colors">
+                    <div 
+                      className="py-12 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 hover:bg-muted/10 transition-colors"
+                      onMouseEnter={() => setOpenItem(project.id)}
+                      onMouseLeave={() => setOpenItem(null)}
+                    >
                       {/* Project Number */}
                       <div className="text-6xl md:text-8xl font-light text-muted-foreground/40">
                         {project.number}
                       </div>
 
-                      {/* Vertical Category Text - Center Aligned */}
+                      {/* Vertical Category Text - Center Aligned, Rotated 180 degrees */}
                       <div className="hidden md:flex items-center justify-center">
-                        <div className="writing-mode-vertical text-xs tracking-[0.3em] text-muted-foreground uppercase">
+                        <div className="writing-mode-vertical rotate-180 text-xs tracking-[0.3em] text-muted-foreground uppercase">
                           {project.category}
                         </div>
                       </div>
