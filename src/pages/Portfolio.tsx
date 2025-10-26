@@ -121,7 +121,7 @@ const Portfolio = () => {
                       onMouseLeave={() => setOpenItem(null)}
                     >
                       {/* Project Number */}
-                      <div className="text-6xl md:text-8xl font-light text-muted-foreground/40">
+                      <div className="text-6xl md:text-8xl font-light text-muted-foreground/40 flex items-center justify-center">
                         {project.number}
                       </div>
 
@@ -133,7 +133,7 @@ const Portfolio = () => {
                       </div>
 
                       {/* Third Column: Trigger + Expanded Content */}
-                      <div className="text-left">
+                      <div className={openItem === project.id ? "text-left" : "text-center flex items-center justify-center"}>
                         {/* Trigger - Only visible when collapsed */}
                         {openItem !== project.id && (
                           <CollapsibleTrigger className="w-full text-left group cursor-pointer">
