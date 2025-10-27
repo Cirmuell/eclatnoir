@@ -121,7 +121,7 @@ const Portfolio = () => {
                       onMouseLeave={() => setOpenItem(null)}
                     >
                       {/* Project Number */}
-                      <div className="flex items-center justify-center text-6xl md:text-8xl font-light text-muted-foreground/40 transition-all duration-500">
+                      <div className="flex items-start justify-center pt-2 text-6xl md:text-8xl font-light text-muted-foreground/40 transition-all duration-500">
                         {project.number}
                       </div>
 
