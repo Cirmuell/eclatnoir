@@ -162,7 +162,7 @@ const Portfolio = () => {
                             <h3 className="text-2xl md:text-4xl font-medium mb-2 animate-slide-down-reveal">
                               {project.title}
                             </h3>
-                            <p className="text-sm md:text-base text-muted-foreground mb-6">
+                            <p className="text-sm md:text-base text-muted-foreground mb-6 animate-slide-down-reveal">
                               {project.subtitle}
                             </p>
 
