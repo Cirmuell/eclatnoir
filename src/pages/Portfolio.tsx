@@ -127,7 +127,7 @@ const Portfolio = () => {
 
                       {/* Vertical Category Text - Center Aligned, Rotated 180 degrees */}
                       <div className="hidden md:flex items-center justify-center transition-all duration-500">
-                        <div className="writing-mode-vertical rotate-180 text-xs tracking-[0.3em] text-muted-foreground uppercase">
+                        <div className={`writing-mode-vertical rotate-180 text-xs tracking-[0.3em] text-muted-foreground uppercase ${openItem === project.id ? 'animate-slide-down-reveal' : ''}`}>
                           {project.category}
                         </div>
                       </div>
@@ -159,10 +159,10 @@ const Portfolio = () => {
                             </div>
 
                             {/* Title and Subtitle below image */}
-                            <h3 className="text-2xl md:text-4xl font-medium mb-2">
+                            <h3 className="text-2xl md:text-4xl font-medium mb-2 animate-slide-down-reveal">
                               {project.title}
                             </h3>
-                            <p className="text-sm md:text-base text-muted-foreground mb-6">
+                            <p className="text-sm md:text-base text-muted-foreground mb-6 animate-slide-down-reveal">
                               {project.subtitle}
                             </p>
 
