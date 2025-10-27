@@ -148,13 +148,13 @@ const Portfolio = () => {
 
                         {/* Expanded Content - Image and Title + Subtitle slide down together */}
                         <CollapsibleContent className="transition-all duration-500 ease-in-out">
-                          <div className="animate-fade-in">
+                          <div>
                             {/* Project Image */}
                             <div className="relative aspect-video mb-6 overflow-hidden rounded-lg">
                               <img
                                 src={project.imageUrl}
                                 alt={project.title}
-                                className="w-full h-full object-cover"
+                                className="w-full h-full object-cover animate-slide-down-reveal"
                               />
                             </div>
 
