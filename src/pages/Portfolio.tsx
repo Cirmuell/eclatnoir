@@ -116,39 +116,39 @@ const Portfolio = () => {
                   <div className="border-t border-border/30">
                     {/* 3-Grid System: Number | Vertical Text | Trigger */}
                     <div 
-                      className="py-12 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 hover:bg-muted/10 transition-colors"
+                      className="py-12 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 hover:bg-muted/10 transition-all duration-500 ease-in-out"
                       onMouseEnter={() => setOpenItem(project.id)}
                       onMouseLeave={() => setOpenItem(null)}
                     >
                       {/* Project Number */}
-                      <div className="text-6xl md:text-8xl font-light text-muted-foreground/40">
+                      <div className="flex items-center justify-center text-6xl md:text-8xl font-light text-muted-foreground/40 transition-all duration-500">
                         {project.number}
                       </div>
 
                       {/* Vertical Category Text - Center Aligned, Rotated 180 degrees */}
-                      <div className="hidden md:flex items-center justify-center">
+                      <div className="hidden md:flex items-center justify-center transition-all duration-500">
                         <div className="writing-mode-vertical rotate-180 text-xs tracking-[0.3em] text-muted-foreground uppercase">
                           {project.category}
                         </div>
                       </div>
 
                       {/* Third Column: Trigger + Expanded Content */}
-                      <div className="text-left">
+                      <div className={`transition-all duration-500 ${openItem === project.id ? 'text-left' : 'flex items-center justify-center text-center'}`}>
                         {/* Trigger - Only visible when collapsed */}
                         {openItem !== project.id && (
-                          <CollapsibleTrigger className="w-full text-left group cursor-pointer">
-                            <h2 className="text-2xl md:text-4xl font-medium mb-2 group-hover:text-primary transition-colors">
+                          <CollapsibleTrigger className="w-full group cursor-pointer">
+                            <h2 className="text-2xl md:text-4xl font-medium mb-2 group-hover:text-primary transition-colors duration-300">
                               {project.title}
                             </h2>
-                            <p className="text-sm md:text-base text-muted-foreground">
+                            <p className="text-sm md:text-base text-muted-foreground transition-colors duration-300">
                               {project.subtitle}
                             </p>
                           </CollapsibleTrigger>
                         )}
 
                         {/* Expanded Content - Image and Title + Subtitle slide down together */}
-                        <CollapsibleContent>
-                          <div className="animate-slide-down">
+                        <CollapsibleContent className="transition-all duration-500 ease-in-out">
+                          <div className="animate-fade-in">
                             {/* Project Image */}
                             <div className="relative aspect-video mb-6 overflow-hidden rounded-lg">
                               <img
