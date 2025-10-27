@@ -116,7 +116,7 @@ const Portfolio = () => {
                   <div className="border-t border-border/30">
                     {/* 3-Grid System: Number | Vertical Text | Trigger */}
                     <div 
-                      className="py-12 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 hover:bg-muted/10 transition-all duration-500 ease-in-out"
+                      className="py-12 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 items-stretch hover:bg-muted/10 transition-all duration-500 ease-in-out"
                       onMouseEnter={() => setOpenItem(project.id)}
                       onMouseLeave={() => setOpenItem(null)}
                     >
