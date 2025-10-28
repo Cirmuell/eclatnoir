@@ -71,8 +71,9 @@ const Portfolio = () => {
         className="fixed inset-0 pointer-events-none z-0"
         style={{
           backgroundImage: 'url(/bg-grain.png)',
-          backgroundRepeat: 'repeat',
-          backgroundSize: 'auto'
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center'
         }}
       />
       
@@ -91,33 +92,42 @@ const Portfolio = () => {
             <nav className="flex justify-center items-center gap-12 mb-8">
               <button
                 onClick={() => setActiveTab('films')}
-                className={`text-lg font-medium pb-2 transition-all ${
+                className={`relative text-lg font-medium pb-2 transition-all ${
                   activeTab === 'films'
-                    ? 'text-foreground border-b-2 border-foreground'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'text-foreground'
+                    : 'text-muted-foreground/40 hover:text-muted-foreground/60'
                 }`}
               >
                 Films
+                {activeTab === 'films' && (
+                  <span className="absolute -bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-[120%] bg-gradient-to-r from-white via-white to-transparent" />
+                )}
               </button>
               <button
                 onClick={() => setActiveTab('photography')}
-                className={`text-lg font-medium pb-2 transition-all ${
+                className={`relative text-lg font-medium pb-2 transition-all ${
                   activeTab === 'photography'
-                    ? 'text-foreground border-b-2 border-foreground'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'text-foreground'
+                    : 'text-muted-foreground/40 hover:text-muted-foreground/60'
                 }`}
               >
                 Photography
+                {activeTab === 'photography' && (
+                  <span className="absolute -bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-[120%] bg-gradient-to-r from-white via-white to-transparent" />
+                )}
               </button>
               <button
                 onClick={() => setActiveTab('branding')}
-                className={`text-lg font-medium pb-2 transition-all ${
+                className={`relative text-lg font-medium pb-2 transition-all ${
                   activeTab === 'branding'
-                    ? 'text-foreground border-b-2 border-foreground'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'text-foreground'
+                    : 'text-muted-foreground/40 hover:text-muted-foreground/60'
                 }`}
               >
                 Branding
+                {activeTab === 'branding' && (
+                  <span className="absolute -bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-[120%] bg-gradient-to-r from-white via-white to-transparent" />
+                )}
               </button>
             </nav>
           </div>
@@ -136,7 +146,7 @@ const Portfolio = () => {
                   <div className="border-t border-border/30">
                     {/* 3-Grid System: Number | Vertical Text | Trigger */}
                     <div 
-                      className="py-12 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 items-stretch hover:bg-muted/10 transition-all duration-500 ease-in-out"
+                      className="py-12 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 items-stretch transition-all duration-500 ease-in-out"
                       onMouseEnter={() => setOpenItem(project.id)}
                       onMouseLeave={() => setOpenItem(null)}
                     >
