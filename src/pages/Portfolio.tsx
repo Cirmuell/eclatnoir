@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, ChevronLeft } from 'lucide-react';
 import { Header } from '@/components/Header';
 import {
   Collapsible,
@@ -54,10 +54,30 @@ const projects: Project[] = [
 const Portfolio = () => {
   const [openItem, setOpenItem] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'films' | 'photography' | 'branding'>('films');
+  const [currentPage, setCurrentPage] = useState(1);
+  const projectsPerPage = 10;
+
+  // Calculate pagination
+  const indexOfLastProject = currentPage * projectsPerPage;
+  const indexOfFirstProject = indexOfLastProject - projectsPerPage;
+  const currentProjects = projects.slice(indexOfFirstProject, indexOfLastProject);
+  const totalPages = Math.ceil(projects.length / projectsPerPage);
+  const showPagination = projects.length > projectsPerPage;
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header cartItemCount={0} onCartClick={() => {}} />
+    <div className="min-h-screen bg-background relative">
+      {/* Grain texture background */}
+      <div 
+        className="fixed inset-0 opacity-50 pointer-events-none z-0"
+        style={{
+          backgroundImage: 'url(/bg-grain.png)',
+          backgroundRepeat: 'repeat',
+          backgroundSize: 'auto'
+        }}
+      />
+      
+      <div className="relative z-10">
+        <Header cartItemCount={0} onCartClick={() => {}} />
       
       <main className="portfolio-page">
         {/* Page Title */}
@@ -107,7 +127,7 @@ const Portfolio = () => {
         <section className="py-12">
           <div className="container mx-auto px-4 max-w-7xl">
             <div className="space-y-0">
-              {projects.map((project) => (
+              {currentProjects.map((project) => (
                 <Collapsible
                   key={project.id}
                   open={openItem === project.id}
@@ -121,7 +141,7 @@ const Portfolio = () => {
                       onMouseLeave={() => setOpenItem(null)}
                     >
                       {/* Project Number */}
-                      <div className="flex items-start justify-center pt-2 text-6xl md:text-8xl font-light text-muted-foreground/40 transition-all duration-500">
+                      <div className="flex items-start justify-center pt-2 text-4xl md:text-6xl font-light text-muted-foreground/40 transition-all duration-500">
                         {project.number}
                       </div>
 
@@ -182,9 +202,49 @@ const Portfolio = () => {
                 </Collapsible>
               ))}
             </div>
+
+            {/* Pagination */}
+            {showPagination && (
+              <div className="flex justify-center items-center gap-4 mt-16 pb-12">
+                <button
+                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  disabled={currentPage === 1}
+                  className="p-2 rounded-lg border border-border/30 hover:bg-muted/20 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                  aria-label="Previous page"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+
+                <div className="flex gap-2">
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                    <button
+                      key={page}
+                      onClick={() => setCurrentPage(page)}
+                      className={`px-4 py-2 rounded-lg transition-all ${
+                        currentPage === page
+                          ? 'bg-foreground text-background font-medium'
+                          : 'border border-border/30 hover:bg-muted/20'
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                  disabled={currentPage === totalPages}
+                  className="p-2 rounded-lg border border-border/30 hover:bg-muted/20 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                  aria-label="Next page"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </div>
+            )}
           </div>
         </section>
       </main>
+      </div>
     </div>
   );
 };
