@@ -136,7 +136,7 @@ const Portfolio = () => {
                       <div className={`transition-all duration-500 ${openItem === project.id ? 'text-left' : 'flex items-center justify-center text-center'}`}>
                         {/* Trigger - Only visible when collapsed */}
                         {openItem !== project.id && (
-                          <CollapsibleTrigger className="w-full group cursor-pointer">
+                          <CollapsibleTrigger className="w-full group cursor-pointer text-left">
                             <h2 className="text-2xl md:text-4xl font-medium mb-2 group-hover:text-primary transition-colors duration-300">
                               {project.title}
                             </h2>
