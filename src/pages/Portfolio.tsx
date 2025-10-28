@@ -65,10 +65,10 @@ const Portfolio = () => {
   const showPagination = projects.length > projectsPerPage;
 
   return (
-    <div className="min-h-screen bg-background relative">
+    <div className="min-h-screen relative">
       {/* Grain texture background */}
       <div 
-        className="fixed inset-0 opacity-50 pointer-events-none z-0"
+        className="fixed inset-0 pointer-events-none z-0"
         style={{
           backgroundImage: 'url(/bg-grain.png)',
           backgroundRepeat: 'repeat',
@@ -81,7 +81,7 @@ const Portfolio = () => {
       
       <main className="portfolio-page">
         {/* Page Title */}
-        <section className="py-20 bg-gradient-to-b from-background to-muted/20">
+        <section className="py-20">
           <div className="container mx-auto px-4">
             <h1 className="text-6xl md:text-8xl font-serif text-center mb-16">
               Projects
