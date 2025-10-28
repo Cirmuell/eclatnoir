@@ -89,7 +89,7 @@ const Portfolio = () => {
             </h1>
 
             {/* Category Tabs */}
-            <nav className="flex justify-center items-center gap-12 mb-8">
+            <nav className="flex justify-center items-center gap-20 mb-8">
               <button
                 onClick={() => setActiveTab('films')}
                 className={`relative text-lg font-medium pb-2 transition-all ${
@@ -100,7 +100,7 @@ const Portfolio = () => {
               >
                 Films
                 {activeTab === 'films' && (
-                  <span className="absolute -bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-[120%] bg-gradient-to-r from-white via-white to-transparent" />
+                  <span className="absolute -bottom-0 left-0 h-px w-[180%] bg-gradient-to-r from-white via-white to-transparent" />
                 )}
               </button>
               <button
@@ -113,7 +113,7 @@ const Portfolio = () => {
               >
                 Photography
                 {activeTab === 'photography' && (
-                  <span className="absolute -bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-[120%] bg-gradient-to-r from-white via-white to-transparent" />
+                  <span className="absolute -bottom-0 left-0 h-px w-[180%] bg-gradient-to-r from-white via-white to-transparent" />
                 )}
               </button>
               <button
@@ -126,7 +126,7 @@ const Portfolio = () => {
               >
                 Branding
                 {activeTab === 'branding' && (
-                  <span className="absolute -bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-[120%] bg-gradient-to-r from-white via-white to-transparent" />
+                  <span className="absolute -bottom-0 left-0 h-px w-[180%] bg-gradient-to-r from-white via-white to-transparent" />
                 )}
               </button>
             </nav>
@@ -146,7 +146,7 @@ const Portfolio = () => {
                   <div className="border-t border-border/30">
                     {/* 3-Grid System: Number | Vertical Text | Trigger */}
                     <div 
-                      className="py-12 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 items-stretch transition-all duration-500 ease-in-out"
+                      className="py-8 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 items-stretch transition-all duration-500 ease-in-out"
                       onMouseEnter={() => setOpenItem(project.id)}
                       onMouseLeave={() => setOpenItem(null)}
                     >
