@@ -157,7 +157,7 @@ const Portfolio = () => {
 
                       {/* Vertical Category Text - Center Aligned, Rotated 180 degrees */}
                       <div className="hidden md:flex items-center justify-center transition-all duration-500">
-                        <div className={`writing-mode-vertical rotate-180 text-xs tracking-[0.3em] text-muted-foreground uppercase ${openItem === project.id ? 'animate-slide-down-reveal' : ''}`}>
+                        <div className={`writing-mode-vertical rotate-180 text-xs tracking-[0.3em] text-muted-foreground uppercase ${openItem === project.id ? 'animate-slide-down-reveal' : openItem !== null ? 'animate-slide-up-hide' : ''}`}>
                           {project.category}
                         </div>
                       </div>
@@ -184,22 +184,22 @@ const Portfolio = () => {
                               <img
                                 src={project.imageUrl}
                                 alt={project.title}
-                                className="w-full h-full object-cover animate-slide-down-reveal"
+                                className={`w-full h-full object-cover ${openItem === project.id ? 'animate-slide-down-reveal' : 'animate-slide-up-hide'}`}
                               />
                             </div>
 
                             {/* Title and Subtitle below image */}
-                            <h3 className="text-2xl md:text-4xl font-medium mb-2 animate-slide-down-reveal">
+                            <h3 className={`text-2xl md:text-4xl font-medium mb-2 ${openItem === project.id ? 'animate-slide-down-reveal' : 'animate-slide-up-hide'}`}>
                               {project.title}
                             </h3>
-                            <p className="text-sm md:text-base text-muted-foreground mb-6 animate-slide-down-reveal">
+                            <p className={`text-sm md:text-base text-muted-foreground mb-6 ${openItem === project.id ? 'animate-slide-down-reveal' : 'animate-slide-up-hide'}`}>
                               {project.subtitle}
                             </p>
 
                             {/* Learn More Link */}
                             <a
                               href={project.learnMoreUrl}
-                              className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors group/link"
+                              className={`inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors group/link ${openItem === project.id ? 'animate-slide-down-reveal' : 'animate-slide-up-hide'}`}
                             >
                               <span className="font-medium">See More</span>
                               <ChevronRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
