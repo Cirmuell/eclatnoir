@@ -54,7 +54,7 @@ const projects: Project[] = [
 const Portfolio = () => {
   const [openItem, setOpenItem] = useState<string | null>(null);
   const [closingItem, setClosingItem] = useState<string | null>(null);
-  const [closeTimers, setCloseTimers] = useState<Record<string, NodeJS.Timeout>>({});
+  const [closeTimers, setCloseTimers] = useState<Record<string, ReturnType<typeof setTimeout>>>({});
   const [activeTab, setActiveTab] = useState<'films' | 'photography' | 'branding'>('films');
   const [currentPage, setCurrentPage] = useState(1);
   const projectsPerPage = 10;
@@ -143,26 +143,44 @@ const Portfolio = () => {
                 <Collapsible
                   key={project.id}
                   open={openItem === project.id || closingItem === project.id}
-                  onOpenChange={(isOpen) => setOpenItem(isOpen ? project.id : null)}
+                  onOpenChange={(isOpen) => {
+                    const id = project.id;
+                    if (isOpen) {
+                      if (closeTimers[id]) {
+                        clearTimeout(closeTimers[id]);
+                      }
+                      setClosingItem(prev => (prev === id ? null : prev));
+                      setOpenItem(id);
+                    } else {
+                      setClosingItem(id);
+                      const timer = setTimeout(() => {
+                        setOpenItem(prev => (prev === id ? null : prev));
+                        setClosingItem(prev => (prev === id ? null : prev));
+                      }, 900);
+                      setCloseTimers(prev => ({ ...prev, [id]: timer }));
+                    }
+                  }}
                 >
                   <div className="border-t border-border/30">
                     {/* 3-Grid System: Number | Vertical Text | Trigger */}
                     <div 
                       className="py-8 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 items-stretch transition-all duration-500 ease-in-out"
                       onMouseEnter={() => {
-                        if (closeTimers[project.id]) {
-                          clearTimeout(closeTimers[project.id]);
+                        const id = project.id;
+                        if (closeTimers[id]) {
+                          clearTimeout(closeTimers[id]);
                         }
-                        setClosingItem(null);
-                        setOpenItem(project.id);
+                        setClosingItem(prev => (prev === id ? null : prev));
+                        setOpenItem(id);
                       }}
                       onMouseLeave={() => {
-                        setClosingItem(project.id);
+                        const id = project.id;
+                        setClosingItem(id);
                         const timer = setTimeout(() => {
-                          setOpenItem(null);
-                          setClosingItem(null);
+                          setOpenItem(prev => (prev === id ? null : prev));
+                          setClosingItem(prev => (prev === id ? null : prev));
                         }, 900);
-                        setCloseTimers(prev => ({ ...prev, [project.id]: timer }));
+                        setCloseTimers(prev => ({ ...prev, [id]: timer }));
                       }}
                     >
                       {/* Project Number */}

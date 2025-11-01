@@ -121,8 +121,8 @@ export default {
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out',
 				'slide-down': 'slide-down 0.5s ease-out',
-				'slide-down-reveal': 'slide-down-reveal 0.9s ease-out',
-				'slide-up-hide': 'slide-up-hide 0.9s ease-out'
+				'slide-down-reveal': 'slide-down-reveal 0.9s ease-out both',
+				'slide-up-hide': 'slide-up-hide 0.9s ease-out forwards'
 			}
 		}
 	},
