@@ -53,6 +53,8 @@ const projects: Project[] = [
 
 const Portfolio = () => {
   const [openItem, setOpenItem] = useState<string | null>(null);
+  const [closingItem, setClosingItem] = useState<string | null>(null);
+  const [closeTimers, setCloseTimers] = useState<Record<string, number>>({});
   const [activeTab, setActiveTab] = useState<'films' | 'photography' | 'branding'>('films');
   const [currentPage, setCurrentPage] = useState(1);
   const projectsPerPage = 10;
@@ -140,15 +142,38 @@ const Portfolio = () => {
               {currentProjects.map((project) => (
                 <Collapsible
                   key={project.id}
-                  open={openItem === project.id}
-                  onOpenChange={(isOpen) => setOpenItem(isOpen ? project.id : null)}
+                  open={openItem === project.id || closingItem === project.id}
+                  onOpenChange={(isOpen) => {
+                    if (isOpen) {
+                      // Clear any pending close timer
+                      if (closeTimers[project.id]) {
+                        clearTimeout(closeTimers[project.id]);
+                      }
+                      setClosingItem(null);
+                      setOpenItem(project.id);
+                    }
+                  }}
                 >
                   <div className="border-t border-border/30">
                     {/* 3-Grid System: Number | Vertical Text | Trigger */}
                     <div 
                       className="py-8 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 items-stretch transition-all duration-500 ease-in-out"
-                      onMouseEnter={() => setOpenItem(project.id)}
-                      onMouseLeave={() => setOpenItem(null)}
+                      onMouseEnter={() => {
+                        // Clear any pending close timer
+                        if (closeTimers[project.id]) {
+                          clearTimeout(closeTimers[project.id]);
+                        }
+                        setClosingItem(null);
+                        setOpenItem(project.id);
+                      }}
+                      onMouseLeave={() => {
+                        setClosingItem(project.id);
+                        setOpenItem(null);
+                        const timer = window.setTimeout(() => {
+                          setClosingItem(null);
+                        }, 900); // Match animation duration
+                        setCloseTimers(prev => ({...prev, [project.id]: timer}));
+                      }}
                     >
                       {/* Project Number */}
                       <div className="flex items-start justify-center pt-2 text-4xl md:text-6xl font-light text-muted-foreground/40 transition-all duration-500">
@@ -157,7 +182,13 @@ const Portfolio = () => {
 
                       {/* Vertical Category Text - Center Aligned, Rotated 180 degrees */}
                       <div className="hidden md:flex items-center justify-center transition-all duration-500">
-                        <div className={`writing-mode-vertical rotate-180 text-xs tracking-[0.3em] text-muted-foreground uppercase ${openItem === project.id ? 'animate-slide-down-reveal' : ''}`}>
+                        <div className={`writing-mode-vertical rotate-180 text-xs tracking-[0.3em] text-muted-foreground uppercase ${
+                          openItem === project.id 
+                            ? 'animate-slide-down-reveal' 
+                            : closingItem === project.id 
+                            ? 'animate-slide-up-hide' 
+                            : ''
+                        }`}>
                           {project.category}
                         </div>
                       </div>
@@ -184,22 +215,46 @@ const Portfolio = () => {
                               <img
                                 src={project.imageUrl}
                                 alt={project.title}
-                                className="w-full h-full object-cover animate-slide-down-reveal"
+                                className={`w-full h-full object-cover ${
+                                  openItem === project.id 
+                                    ? 'animate-slide-down-reveal' 
+                                    : closingItem === project.id 
+                                    ? 'animate-slide-up-hide' 
+                                    : ''
+                                }`}
                               />
                             </div>
 
                             {/* Title and Subtitle below image */}
-                            <h3 className="text-2xl md:text-4xl font-medium mb-2 animate-slide-down-reveal">
+                            <h3 className={`text-2xl md:text-4xl font-medium mb-2 ${
+                              openItem === project.id 
+                                ? 'animate-slide-down-reveal' 
+                                : closingItem === project.id 
+                                ? 'animate-slide-up-hide' 
+                                : ''
+                            }`}>
                               {project.title}
                             </h3>
-                            <p className="text-sm md:text-base text-muted-foreground mb-6 animate-slide-down-reveal">
+                            <p className={`text-sm md:text-base text-muted-foreground mb-6 ${
+                              openItem === project.id 
+                                ? 'animate-slide-down-reveal' 
+                                : closingItem === project.id 
+                                ? 'animate-slide-up-hide' 
+                                : ''
+                            }`}>
                               {project.subtitle}
                             </p>
 
                             {/* Learn More Link */}
                             <a
                               href={project.learnMoreUrl}
-                              className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors group/link"
+                              className={`inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors group/link ${
+                                openItem === project.id 
+                                  ? 'animate-slide-down-reveal' 
+                                  : closingItem === project.id 
+                                  ? 'animate-slide-up-hide' 
+                                  : ''
+                              }`}
                             >
                               <span className="font-medium">See More</span>
                               <ChevronRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
