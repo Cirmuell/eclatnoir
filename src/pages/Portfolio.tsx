@@ -193,46 +193,52 @@ const Portfolio = () => {
                         </div>
                       </div>
 
-                      {/* Third Column: Title + Expanded Content */}
-                      <div className="transition-all duration-500 text-left">
-                        {/* Title and Subtitle - Always visible, animated */}
-                        <div className="mb-4">
-                          <h2 className={`text-2xl md:text-4xl font-medium mb-2 transition-opacity duration-500 ${
-                            openItem === project.id 
-                              ? 'opacity-100' 
-                              : closingItem === project.id 
-                              ? 'opacity-100' 
-                              : 'opacity-100'
-                          }`}>
-                            {project.title}
-                          </h2>
-                          <p className={`text-sm md:text-base text-muted-foreground transition-opacity duration-500 ${
-                            openItem === project.id 
-                              ? 'opacity-60' 
-                              : closingItem === project.id 
-                              ? 'opacity-60' 
-                              : 'opacity-60'
-                          }`}>
-                            {project.subtitle}
-                          </p>
-                        </div>
+                      {/* Third Column: Title/Subtitle when collapsed, Full content when expanded */}
+                      <div className="transition-all duration-500 text-left flex flex-col gap-3">
+                        {/* Title and Subtitle - Visible when collapsed */}
+                        {openItem !== project.id && closingItem !== project.id && (
+                          <div className="flex flex-col gap-3">
+                            <h2 className="m-0 text-2xl md:text-3xl font-light text-white" style={{ opacity: 1 }}>
+                              {project.title}
+                            </h2>
+                            <p className="m-0 text-lg md:text-xl text-white/60" style={{ opacity: 1 }}>
+                              {project.subtitle}
+                            </p>
+                          </div>
+                        )}
 
-                        {/* Expanded Content - Image and Link slide down/up */}
+                        {/* Expanded Content - Image, Title, Subtitle, and Link slide down/up */}
                         <CollapsibleContent className="transition-all duration-500 ease-in-out">
-                          <div>
+                          <div className="flex flex-col gap-8">
                             {/* Project Image */}
-                            <div className="relative aspect-video mb-6 overflow-hidden rounded-lg">
+                            <div className={`relative w-full overflow-hidden ${
+                              openItem === project.id 
+                                ? 'animate-slide-down-reveal' 
+                                : closingItem === project.id 
+                                ? 'animate-slide-up-hide' 
+                                : ''
+                            }`}>
                               <img
                                 src={project.imageUrl}
                                 alt={project.title}
-                                className={`w-full h-full object-cover ${
-                                  openItem === project.id 
-                                    ? 'animate-slide-down-reveal' 
-                                    : closingItem === project.id 
-                                    ? 'animate-slide-up-hide' 
-                                    : ''
-                                }`}
+                                className="w-full h-auto object-cover"
                               />
+                            </div>
+
+                            {/* Title and Subtitle below image */}
+                            <div className={`flex flex-col gap-3 ${
+                              openItem === project.id 
+                                ? 'animate-slide-down-reveal' 
+                                : closingItem === project.id 
+                                ? 'animate-slide-up-hide' 
+                                : ''
+                            }`}>
+                              <h2 className="m-0 text-2xl md:text-3xl font-light text-white">
+                                {project.title}
+                              </h2>
+                              <p className="m-0 text-lg md:text-xl text-white/60">
+                                {project.subtitle}
+                              </p>
                             </div>
 
                             {/* Learn More Link */}
