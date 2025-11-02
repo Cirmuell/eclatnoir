@@ -193,21 +193,31 @@ const Portfolio = () => {
                         </div>
                       </div>
 
-                      {/* Third Column: Trigger + Expanded Content */}
-                      <div className={`transition-all duration-500 ${openItem === project.id ? 'text-left' : 'flex items-center justify-center text-center'}`}>
-                        {/* Trigger - Only visible when collapsed */}
-                        {openItem !== project.id && (
-                          <CollapsibleTrigger className="w-full group cursor-pointer text-left">
-                            <h2 className="text-2xl md:text-4xl font-medium mb-2 group-hover:text-primary transition-colors duration-300">
-                              {project.title}
-                            </h2>
-                            <p className="text-sm md:text-base text-muted-foreground transition-colors duration-300">
-                              {project.subtitle}
-                            </p>
-                          </CollapsibleTrigger>
-                        )}
+                      {/* Third Column: Title + Expanded Content */}
+                      <div className="transition-all duration-500 text-left">
+                        {/* Title and Subtitle - Always visible, animated */}
+                        <div className="mb-4">
+                          <h2 className={`text-2xl md:text-4xl font-medium mb-2 transition-opacity duration-500 ${
+                            openItem === project.id 
+                              ? 'opacity-100' 
+                              : closingItem === project.id 
+                              ? 'opacity-100' 
+                              : 'opacity-100'
+                          }`}>
+                            {project.title}
+                          </h2>
+                          <p className={`text-sm md:text-base text-muted-foreground transition-opacity duration-500 ${
+                            openItem === project.id 
+                              ? 'opacity-60' 
+                              : closingItem === project.id 
+                              ? 'opacity-60' 
+                              : 'opacity-60'
+                          }`}>
+                            {project.subtitle}
+                          </p>
+                        </div>
 
-                        {/* Expanded Content - Image and Title + Subtitle slide down together */}
+                        {/* Expanded Content - Image and Link slide down/up */}
                         <CollapsibleContent className="transition-all duration-500 ease-in-out">
                           <div>
                             {/* Project Image */}
@@ -224,26 +234,6 @@ const Portfolio = () => {
                                 }`}
                               />
                             </div>
-
-                            {/* Title and Subtitle below image */}
-                            <h3 className={`text-2xl md:text-4xl font-medium mb-2 ${
-                              openItem === project.id 
-                                ? 'animate-slide-down-reveal' 
-                                : closingItem === project.id 
-                                ? 'animate-slide-up-hide' 
-                                : ''
-                            }`}>
-                              {project.title}
-                            </h3>
-                            <p className={`text-sm md:text-base text-muted-foreground mb-6 ${
-                              openItem === project.id 
-                                ? 'animate-slide-down-reveal' 
-                                : closingItem === project.id 
-                                ? 'animate-slide-up-hide' 
-                                : ''
-                            }`}>
-                              {project.subtitle}
-                            </p>
 
                             {/* Learn More Link */}
                             <a
