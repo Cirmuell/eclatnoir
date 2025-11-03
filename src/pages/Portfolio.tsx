@@ -197,11 +197,11 @@ const Portfolio = () => {
                       <div className="text-left">
                         {/* Title and Subtitle - Visible when collapsed */}
                         {openItem !== project.id && closingItem !== project.id && (
-                          <CollapsibleTrigger className="w-full cursor-pointer">
-                            <h2 className="text-2xl md:text-4xl font-medium mb-2">
+                          <CollapsibleTrigger className="w-full cursor-pointer text-left">
+                            <h2 className="text-2xl md:text-4xl font-medium mb-2 text-left">
                               {project.title}
                             </h2>
-                            <p className="text-sm md:text-base text-muted-foreground">
+                            <p className="text-sm md:text-base text-muted-foreground text-left">
                               {project.subtitle}
                             </p>
                           </CollapsibleTrigger>
@@ -209,7 +209,7 @@ const Portfolio = () => {
 
                         {/* Expanded Content - Image → Title/Subtitle → See More */}
                         <CollapsibleContent className="transition-all duration-500 ease-in-out">
-                          <CollapsibleTrigger className="w-full cursor-pointer">
+                          <CollapsibleTrigger className="w-full cursor-pointer text-left">
                             {/* Project Image */}
                             <div className="relative aspect-video mb-6 overflow-hidden rounded-lg">
                               <img
@@ -226,7 +226,7 @@ const Portfolio = () => {
                             </div>
 
                             {/* Title and Subtitle below image */}
-                            <h2 className={`text-2xl md:text-4xl font-medium mb-2 ${
+                            <h2 className={`text-2xl md:text-4xl font-medium mb-2 text-left ${
                               openItem === project.id 
                                 ? 'animate-slide-down-reveal' 
                                 : closingItem === project.id 
@@ -235,7 +235,7 @@ const Portfolio = () => {
                             }`}>
                               {project.title}
                             </h2>
-                            <p className={`text-sm md:text-base text-muted-foreground mb-6 ${
+                            <p className={`text-sm md:text-base text-muted-foreground mb-6 text-left ${
                               openItem === project.id 
                                 ? 'animate-slide-down-reveal' 
                                 : closingItem === project.id 
