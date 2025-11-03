@@ -195,33 +195,23 @@ const Portfolio = () => {
 
                       {/* Third Column: Content */}
                       <div className="text-left">
-                        <CollapsibleTrigger className="w-full cursor-pointer">
-                          {/* Title and Subtitle - Always visible with slide animation */}
-                          <h2 className={`text-2xl md:text-4xl font-medium mb-2 transition-all duration-500 ${
-                            openItem === project.id 
-                              ? 'animate-slide-down-reveal' 
-                              : closingItem === project.id 
-                              ? 'animate-slide-up-hide' 
-                              : ''
-                          }`}>
-                            {project.title}
-                          </h2>
-                          <p className={`text-sm md:text-base text-muted-foreground transition-all duration-500 ${
-                            openItem === project.id 
-                              ? 'animate-slide-down-reveal' 
-                              : closingItem === project.id 
-                              ? 'animate-slide-up-hide' 
-                              : ''
-                          }`}>
-                            {project.subtitle}
-                          </p>
-                        </CollapsibleTrigger>
+                        {/* Title and Subtitle - Visible when collapsed */}
+                        {openItem !== project.id && closingItem !== project.id && (
+                          <CollapsibleTrigger className="w-full cursor-pointer">
+                            <h2 className="text-2xl md:text-4xl font-medium mb-2">
+                              {project.title}
+                            </h2>
+                            <p className="text-sm md:text-base text-muted-foreground">
+                              {project.subtitle}
+                            </p>
+                          </CollapsibleTrigger>
+                        )}
 
-                        {/* Expanded Content - Image and Learn More Link */}
+                        {/* Expanded Content - Image → Title/Subtitle → See More */}
                         <CollapsibleContent className="transition-all duration-500 ease-in-out">
-                          <div>
+                          <CollapsibleTrigger className="w-full cursor-pointer">
                             {/* Project Image */}
-                            <div className="relative aspect-video mb-6 overflow-hidden rounded-lg mt-4">
+                            <div className="relative aspect-video mb-6 overflow-hidden rounded-lg">
                               <img
                                 src={project.imageUrl}
                                 alt={project.title}
@@ -235,21 +225,41 @@ const Portfolio = () => {
                               />
                             </div>
 
-                            {/* Learn More Link */}
-                            <a
-                              href={project.learnMoreUrl}
-                              className={`inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors group/link ${
-                                openItem === project.id 
-                                  ? 'animate-slide-down-reveal' 
-                                  : closingItem === project.id 
-                                  ? 'animate-slide-up-hide' 
-                                  : ''
-                              }`}
-                            >
-                              <span className="font-medium">See More</span>
-                              <ChevronRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
-                            </a>
-                          </div>
+                            {/* Title and Subtitle below image */}
+                            <h2 className={`text-2xl md:text-4xl font-medium mb-2 ${
+                              openItem === project.id 
+                                ? 'animate-slide-down-reveal' 
+                                : closingItem === project.id 
+                                ? 'animate-slide-up-hide' 
+                                : ''
+                            }`}>
+                              {project.title}
+                            </h2>
+                            <p className={`text-sm md:text-base text-muted-foreground mb-6 ${
+                              openItem === project.id 
+                                ? 'animate-slide-down-reveal' 
+                                : closingItem === project.id 
+                                ? 'animate-slide-up-hide' 
+                                : ''
+                            }`}>
+                              {project.subtitle}
+                            </p>
+                          </CollapsibleTrigger>
+
+                          {/* Learn More Link */}
+                          <a
+                            href={project.learnMoreUrl}
+                            className={`inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors group/link ${
+                              openItem === project.id 
+                                ? 'animate-slide-down-reveal' 
+                                : closingItem === project.id 
+                                ? 'animate-slide-up-hide' 
+                                : ''
+                            }`}
+                          >
+                            <span className="font-medium">See More</span>
+                            <ChevronRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
+                          </a>
                         </CollapsibleContent>
                       </div>
                     </div>
