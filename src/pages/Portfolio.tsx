@@ -91,45 +91,36 @@ const Portfolio = () => {
             </h1>
 
             {/* Category Tabs */}
-            <nav className="flex justify-center items-center gap-20 mb-8">
+            <nav className="flex justify-center flex-wrap space-x-8 md:space-x-16">
               <button
                 onClick={() => setActiveTab('films')}
-                className={`relative text-lg font-medium pb-2 transition-all ${
+                className={`pb-4 text-xl lg:text-lg transition-colors relative py-2 px-4 md:px-0 md:pr-20 md:py-3 rounded-full md:rounded-none md:bg-clip-text md:text-transparent flex-shrink-0 ${
                   activeTab === 'films'
-                    ? 'text-foreground'
-                    : 'text-muted-foreground/40 hover:text-muted-foreground/60'
+                    ? "text-[#D3D6B0] bg-[#D3D6B0]/10 md:bg-[linear-gradient(140deg,#D3D6B0_0%,#000000_134.52%)] after:contents-[''] after:h-px after:w-full after:absolute after:left-0 after:bottom-0 after:bg-[linear-gradient(90deg,#FFFFFF_0%,#000000_100%)]"
+                    : 'text-[#D3D6B0]/60 hover:text-[#D3D6B0] md:bg-[linear-gradient(140deg,#D3D6B0_0%,#000000_169.68%)] md:opacity-30'
                 }`}
               >
                 Films
-                {activeTab === 'films' && (
-                  <span className="absolute -bottom-0 left-0 h-px w-[180%] bg-gradient-to-r from-white via-white to-transparent" />
-                )}
               </button>
               <button
                 onClick={() => setActiveTab('photography')}
-                className={`relative text-lg font-medium pb-2 transition-all ${
+                className={`pb-4 text-xl lg:text-lg transition-colors relative py-2 px-4 md:px-0 md:pr-20 md:py-3 rounded-full md:rounded-none md:bg-clip-text md:text-transparent flex-shrink-0 ${
                   activeTab === 'photography'
-                    ? 'text-foreground'
-                    : 'text-muted-foreground/40 hover:text-muted-foreground/60'
+                    ? "text-[#D3D6B0] bg-[#D3D6B0]/10 md:bg-[linear-gradient(140deg,#D3D6B0_0%,#000000_134.52%)] after:contents-[''] after:h-px after:w-full after:absolute after:left-0 after:bottom-0 after:bg-[linear-gradient(90deg,#FFFFFF_0%,#000000_100%)]"
+                    : 'text-[#D3D6B0]/60 hover:text-[#D3D6B0] md:bg-[linear-gradient(140deg,#D3D6B0_0%,#000000_169.68%)] md:opacity-30'
                 }`}
               >
                 Photography
-                {activeTab === 'photography' && (
-                  <span className="absolute -bottom-0 left-0 h-px w-[180%] bg-gradient-to-r from-white via-white to-transparent" />
-                )}
               </button>
               <button
                 onClick={() => setActiveTab('branding')}
-                className={`relative text-lg font-medium pb-2 transition-all ${
+                className={`pb-4 text-xl lg:text-lg transition-colors relative py-2 px-4 md:px-0 md:pr-20 md:py-3 rounded-full md:rounded-none md:bg-clip-text md:text-transparent flex-shrink-0 ${
                   activeTab === 'branding'
-                    ? 'text-foreground'
-                    : 'text-muted-foreground/40 hover:text-muted-foreground/60'
+                    ? "text-[#D3D6B0] bg-[#D3D6B0]/10 md:bg-[linear-gradient(140deg,#D3D6B0_0%,#000000_134.52%)] after:contents-[''] after:h-px after:w-full after:absolute after:left-0 after:bottom-0 after:bg-[linear-gradient(90deg,#FFFFFF_0%,#000000_100%)]"
+                    : 'text-[#D3D6B0]/60 hover:text-[#D3D6B0] md:bg-[linear-gradient(140deg,#D3D6B0_0%,#000000_169.68%)] md:opacity-30'
                 }`}
               >
                 Branding
-                {activeTab === 'branding' && (
-                  <span className="absolute -bottom-0 left-0 h-px w-[180%] bg-gradient-to-r from-white via-white to-transparent" />
-                )}
               </button>
             </nav>
           </div>
@@ -210,8 +201,8 @@ const Portfolio = () => {
                         {/* Expanded Content - Image → Title/Subtitle → See More */}
                         <CollapsibleContent className="transition-all duration-500 ease-in-out">
                           <CollapsibleTrigger className="w-full cursor-pointer text-left">
-                            {/* Project Image */}
-                            <div className="relative aspect-video mb-6 overflow-hidden rounded-lg">
+                            {/* Project Image - 1920x1080 aspect ratio */}
+                            <div className="relative mb-6 overflow-hidden rounded-lg" style={{ aspectRatio: '1920/1080' }}>
                               <img
                                 src={project.imageUrl}
                                 alt={project.title}
