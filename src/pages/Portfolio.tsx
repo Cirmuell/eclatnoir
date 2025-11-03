@@ -193,25 +193,35 @@ const Portfolio = () => {
                         </div>
                       </div>
 
-                      {/* Third Column: Trigger + Expanded Content */}
-                      <div className={`transition-all duration-500 ${openItem === project.id ? 'text-left' : 'flex items-center justify-center text-center'}`}>
-                        {/* Trigger - Only visible when collapsed */}
-                        {openItem !== project.id && (
-                          <CollapsibleTrigger className="w-full group cursor-pointer text-left">
-                            <h2 className="text-2xl md:text-4xl font-medium mb-2 group-hover:text-primary transition-colors duration-300">
-                              {project.title}
-                            </h2>
-                            <p className="text-sm md:text-base text-muted-foreground transition-colors duration-300">
-                              {project.subtitle}
-                            </p>
-                          </CollapsibleTrigger>
-                        )}
+                      {/* Third Column: Content */}
+                      <div className="text-left">
+                        <CollapsibleTrigger className="w-full cursor-pointer">
+                          {/* Title and Subtitle - Always visible with slide animation */}
+                          <h2 className={`text-2xl md:text-4xl font-medium mb-2 transition-all duration-500 ${
+                            openItem === project.id 
+                              ? 'animate-slide-down-reveal' 
+                              : closingItem === project.id 
+                              ? 'animate-slide-up-hide' 
+                              : ''
+                          }`}>
+                            {project.title}
+                          </h2>
+                          <p className={`text-sm md:text-base text-muted-foreground transition-all duration-500 ${
+                            openItem === project.id 
+                              ? 'animate-slide-down-reveal' 
+                              : closingItem === project.id 
+                              ? 'animate-slide-up-hide' 
+                              : ''
+                          }`}>
+                            {project.subtitle}
+                          </p>
+                        </CollapsibleTrigger>
 
-                        {/* Expanded Content - Image and Title + Subtitle slide down together */}
+                        {/* Expanded Content - Image and Learn More Link */}
                         <CollapsibleContent className="transition-all duration-500 ease-in-out">
                           <div>
                             {/* Project Image */}
-                            <div className="relative aspect-video mb-6 overflow-hidden rounded-lg">
+                            <div className="relative aspect-video mb-6 overflow-hidden rounded-lg mt-4">
                               <img
                                 src={project.imageUrl}
                                 alt={project.title}
@@ -224,26 +234,6 @@ const Portfolio = () => {
                                 }`}
                               />
                             </div>
-
-                            {/* Title and Subtitle below image */}
-                            <h3 className={`text-2xl md:text-4xl font-medium mb-2 ${
-                              openItem === project.id 
-                                ? 'animate-slide-down-reveal' 
-                                : closingItem === project.id 
-                                ? 'animate-slide-up-hide' 
-                                : ''
-                            }`}>
-                              {project.title}
-                            </h3>
-                            <p className={`text-sm md:text-base text-muted-foreground mb-6 ${
-                              openItem === project.id 
-                                ? 'animate-slide-down-reveal' 
-                                : closingItem === project.id 
-                                ? 'animate-slide-up-hide' 
-                                : ''
-                            }`}>
-                              {project.subtitle}
-                            </p>
 
                             {/* Learn More Link */}
                             <a
