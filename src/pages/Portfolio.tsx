@@ -148,9 +148,7 @@ const Portfolio = () => {
                   <div className="border-t border-border/30">
                     {/* 3-Grid System: Number | Vertical Text | Trigger */}
                     <div 
-                      className={`py-8 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 transition-all duration-500 ease-in-out ${
-                        openItem === project.id || closingItem === project.id ? 'items-start' : 'items-center'
-                      }`}
+                      className="py-8 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 transition-all duration-500 ease-in-out"
                       onMouseEnter={() => {
                         // Clear any pending close timer
                         if (closeTimers[project.id]) {
@@ -169,7 +167,9 @@ const Portfolio = () => {
                       }}
                     >
                       {/* Project Number */}
-                      <div className="flex items-center justify-center text-4xl md:text-6xl font-light text-muted-foreground/40 transition-all duration-500">
+                      <div className={`flex justify-center text-4xl md:text-6xl font-light text-muted-foreground/40 transition-all duration-500 ${
+                        openItem === project.id || closingItem === project.id ? 'items-start pt-2' : 'items-center'
+                      }`}>
                         {project.number}
                       </div>
 
