@@ -146,10 +146,10 @@ const Portfolio = () => {
                   }}
                 >
                   <div className="border-t border-border/30">
-                    {/* 3-Grid System: Number | Vertical Text | Trigger */}
+                    {/* Responsive Layout: Flex column on mobile, 3-Grid on desktop */}
                     <div 
-                      className={`py-8 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 transition-all duration-500 ease-in-out ${
-                        openItem === project.id || closingItem === project.id ? '' : 'items-center'
+                      className={`py-8 flex flex-col md:grid md:grid-cols-[180px_auto_1fr] gap-4 md:gap-8 transition-all duration-500 ease-in-out ${
+                        openItem === project.id || closingItem === project.id ? '' : 'md:items-center'
                       }`}
                       onMouseEnter={() => {
                         // Clear any pending close timer
@@ -169,13 +169,13 @@ const Portfolio = () => {
                       }}
                     >
                       {/* Project Number */}
-                      <div className={`flex justify-center text-4xl md:text-6xl font-light text-muted-foreground/40 transition-all duration-500 ${
-                        openItem === project.id || closingItem === project.id ? 'items-start pt-2' : 'items-center'
+                      <div className={`text-4xl md:text-6xl font-light text-muted-foreground/40 transition-all duration-500 ${
+                        openItem === project.id || closingItem === project.id ? 'md:flex md:justify-center md:items-start md:pt-2' : 'md:flex md:justify-center md:items-center'
                       }`}>
                         {project.number}
                       </div>
 
-                      {/* Vertical Category Text - Center Aligned, Rotated 180 degrees */}
+                      {/* Vertical Category Text - Center Aligned, Rotated 180 degrees (Desktop only) */}
                       <div className="hidden md:flex items-center justify-center transition-all duration-500">
                         <div className={`writing-mode-vertical rotate-180 text-xs tracking-[0.3em] text-muted-foreground uppercase ${
                           openItem === project.id 
