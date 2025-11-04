@@ -206,7 +206,7 @@ const Portfolio = () => {
                         <CollapsibleContent className="transition-all duration-500 ease-in-out">
                           <CollapsibleTrigger className="w-full cursor-pointer text-left">
                             {/* Project Image - 1920x1080 aspect ratio */}
-                            <div className="relative mb-6 overflow-hidden rounded-lg" style={{ aspectRatio: '1920/1080' }}>
+                            <div className="relative mb-6 overflow-hidden" style={{ aspectRatio: '1920/1080' }}>
                               <img
                                 src={project.imageUrl}
                                 alt={project.title}
