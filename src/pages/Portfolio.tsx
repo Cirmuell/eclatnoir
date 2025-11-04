@@ -148,7 +148,9 @@ const Portfolio = () => {
                   <div className="border-t border-border/30">
                     {/* 3-Grid System: Number | Vertical Text | Trigger */}
                     <div 
-                      className="py-8 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 transition-all duration-500 ease-in-out"
+                      className={`py-8 grid grid-cols-[120px_auto_1fr] md:grid-cols-[180px_auto_1fr] gap-8 transition-all duration-500 ease-in-out ${
+                        openItem === project.id || closingItem === project.id ? '' : 'items-center'
+                      }`}
                       onMouseEnter={() => {
                         // Clear any pending close timer
                         if (closeTimers[project.id]) {
