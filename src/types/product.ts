@@ -3,18 +3,22 @@ export interface Product {
   name: string;
   price: number;
   image: string;
-  category: 'slippers' | 'perfume';
+  category: 'perfume' | 'collection';
   description: string;
   inStock: boolean;
   featured?: boolean;
-  colors?: string[];
-  sizes?: string[];
   scent?: string;
+  notes?: {
+    top: string[];
+    heart: string[];
+    base: string[];
+  };
+  size?: string;
+  intensity?: 'Light' | 'Moderate' | 'Intense' | 'Very Intense';
 }
 
 export interface CartItem {
   product: Product;
   quantity: number;
-  selectedColor?: string;
   selectedSize?: string;
 }
