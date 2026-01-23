@@ -2,116 +2,109 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Luxury Perfume Brand - Green & Gold Theme */
 
 @layer base {
   :root {
-    /* Luxury Fashion Brand Colors */
-    --background: 35 20% 98%;
-    --foreground: 320 25% 8%;
+    /* Luxury Green & Gold Palette */
+    --background: 120 10% 4%;
+    --foreground: 45 30% 95%;
 
-    --card: 35 25% 97%;
-    --card-foreground: 320 25% 8%;
+    --card: 120 15% 8%;
+    --card-foreground: 45 30% 95%;
 
-    --popover: 35 25% 97%;
-    --popover-foreground: 320 25% 8%;
+    --popover: 120 15% 8%;
+    --popover-foreground: 45 30% 95%;
 
-    /* Rose Gold Primary */
-    --primary: 15 65% 65%;
-    --primary-foreground: 35 25% 97%;
-    --primary-glow: 15 85% 75%;
+    /* Luxury Green Primary - #135029 */
+    --primary: 150 64% 12%;
+    --primary-foreground: 45 30% 95%;
+    --primary-glow: 150 60% 20%;
 
-    /* Deep Purple Secondary */
-    --secondary: 280 35% 25%;
-    --secondary-foreground: 35 25% 97%;
+    /* Gold Secondary */
+    --secondary: 45 80% 50%;
+    --secondary-foreground: 120 10% 4%;
 
     /* Elegant Muted Tones */
-    --muted: 35 15% 92%;
-    --muted-foreground: 320 15% 45%;
+    --muted: 120 10% 15%;
+    --muted-foreground: 45 15% 65%;
 
-    /* Luxury Accent */
-    --accent: 280 45% 35%;
-    --accent-foreground: 35 25% 97%;
+    /* Gold Accent */
+    --accent: 45 90% 55%;
+    --accent-foreground: 120 10% 4%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 35 25% 97%;
+    --destructive-foreground: 45 30% 95%;
 
-    --border: 35 12% 88%;
-    --input: 35 12% 88%;
-    --ring: 15 65% 65%;
+    --border: 120 10% 20%;
+    --input: 120 10% 20%;
+    --ring: 45 80% 50%;
 
     /* Design System Tokens */
-    --radius: 0.75rem;
+    --radius: 0.5rem;
+    
+    /* Gold color for direct use */
+    --gold: 45 80% 50%;
+    --gold-light: 45 70% 65%;
+    --gold-dark: 45 90% 40%;
     
     /* Custom Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(15 65% 65%) 0%, hsl(280 45% 35%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(35 25% 97%) 0%, hsl(35 15% 92%) 100%);
-    --gradient-accent: linear-gradient(90deg, hsl(15 85% 75%) 0%, hsl(15 65% 65%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(150 64% 12%) 0%, hsl(120 20% 8%) 50%, hsl(45 80% 25%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(120 15% 10%) 0%, hsl(120 15% 6%) 100%);
+    --gradient-accent: linear-gradient(90deg, hsl(45 90% 55%) 0%, hsl(45 80% 45%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(45 90% 55%) 0%, hsl(45 70% 40%) 100%);
+    --gradient-text: linear-gradient(135deg, hsl(45 90% 65%) 0%, hsl(45 80% 50%) 50%, hsl(45 70% 40%) 100%);
     
     /* Luxury Shadows */
-    --shadow-luxury: 0 20px 60px -12px hsl(15 65% 65% / 0.25);
-    --shadow-card: 0 10px 30px -5px hsl(320 25% 8% / 0.1);
-    --shadow-glow: 0 0 40px hsl(15 85% 75% / 0.4);
+    --shadow-luxury: 0 20px 60px -12px hsl(45 80% 50% / 0.15);
+    --shadow-card: 0 10px 30px -5px hsl(0 0% 0% / 0.4);
+    --shadow-glow: 0 0 60px hsl(45 80% 50% / 0.25);
+    --shadow-gold: 0 0 40px hsl(45 90% 55% / 0.3);
     
     /* Smooth Transitions */
     --transition-smooth: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
     --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 120 10% 6%;
+    --sidebar-foreground: 45 30% 95%;
+    --sidebar-primary: 150 64% 12%;
+    --sidebar-primary-foreground: 45 30% 95%;
+    --sidebar-accent: 120 10% 15%;
+    --sidebar-accent-foreground: 45 30% 95%;
+    --sidebar-border: 120 10% 20%;
+    --sidebar-ring: 45 80% 50%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
+    /* Same as root - this is a dark luxury theme */
+    --background: 120 10% 4%;
+    --foreground: 45 30% 95%;
+    --card: 120 15% 8%;
+    --card-foreground: 45 30% 95%;
+    --popover: 120 15% 8%;
+    --popover-foreground: 45 30% 95%;
+    --primary: 150 64% 12%;
+    --primary-foreground: 45 30% 95%;
+    --primary-glow: 150 60% 20%;
+    --secondary: 45 80% 50%;
+    --secondary-foreground: 120 10% 4%;
+    --muted: 120 10% 15%;
+    --muted-foreground: 45 15% 65%;
+    --accent: 45 90% 55%;
+    --accent-foreground: 120 10% 4%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --destructive-foreground: 45 30% 95%;
+    --border: 120 10% 20%;
+    --input: 120 10% 20%;
+    --ring: 45 80% 50%;
+    --sidebar-background: 120 10% 6%;
+    --sidebar-foreground: 45 30% 95%;
+    --sidebar-primary: 150 64% 12%;
+    --sidebar-primary-foreground: 45 30% 95%;
+    --sidebar-accent: 120 10% 15%;
+    --sidebar-accent-foreground: 45 30% 95%;
+    --sidebar-border: 120 10% 20%;
+    --sidebar-ring: 45 80% 50%;
   }
 }
 
@@ -120,36 +113,55 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  ::selection {
+    background: hsl(var(--accent) / 0.3);
+    color: hsl(var(--foreground));
   }
 }
 
 @layer components {
   /* Luxury Button Variants */
   .btn-hero {
-    @apply bg-gradient-to-r from-primary to-accent text-primary-foreground font-semibold px-8 py-4 rounded-xl;
-    @apply hover:shadow-luxury hover:scale-105 active:scale-95;
-    @apply transition-all duration-300 ease-out;
-    background: var(--gradient-hero);
-    box-shadow: var(--shadow-luxury);
+    @apply font-semibold px-6 py-3 sm:px-8 sm:py-4 rounded-none border border-accent text-accent;
+    @apply hover:bg-accent hover:text-accent-foreground;
+    @apply transition-all duration-500 ease-out;
+    @apply uppercase tracking-[0.2em] text-xs sm:text-sm;
   }
   
   .btn-luxury {
-    @apply bg-gradient-to-r from-primary-glow to-primary text-primary-foreground font-medium px-6 py-3 rounded-lg;
-    @apply hover:shadow-glow hover:scale-105 active:scale-95;
-    transition: var(--transition-smooth);
-    background: var(--gradient-accent);
+    @apply font-medium px-4 py-2 sm:px-6 sm:py-3;
+    @apply bg-gradient-to-r from-accent to-secondary text-accent-foreground;
+    @apply hover:shadow-gold hover:scale-105 active:scale-95;
+    @apply transition-all duration-300;
+    @apply uppercase tracking-widest text-xs;
+  }
+  
+  .btn-ghost-luxury {
+    @apply text-foreground/80 hover:text-accent transition-all duration-300;
+    @apply uppercase tracking-[0.15em] text-xs font-medium;
   }
   
   /* Product Card Styles */
   .product-card {
-    @apply bg-card rounded-2xl overflow-hidden;
-    @apply hover:shadow-luxury hover:-translate-y-2 hover:scale-105;
+    @apply bg-card rounded-none overflow-hidden border border-border/30;
+    @apply hover:border-accent/50 hover:-translate-y-1;
     @apply transition-all duration-500 ease-out;
-    background: var(--gradient-card);
     box-shadow: var(--shadow-card);
+  }
+  
+  .product-card:hover {
+    box-shadow: var(--shadow-luxury);
   }
   
   /* Hero Section */
@@ -157,19 +169,58 @@ All colors MUST be HSL.
     background: var(--gradient-hero);
   }
   
+  /* Glass Effect */
+  .glass {
+    @apply backdrop-blur-xl bg-background/60 border border-border/30;
+  }
+  
+  .glass-dark {
+    @apply backdrop-blur-xl bg-background/80 border border-border/20;
+  }
+  
   /* Animations */
   .animate-float {
-    animation: float 6s ease-in-out infinite;
+    animation: float 8s ease-in-out infinite;
   }
   
   .animate-glow {
-    animation: glow 3s ease-in-out infinite alternate;
+    animation: glow 4s ease-in-out infinite alternate;
+  }
+  
+  .animate-shimmer {
+    animation: shimmer 3s linear infinite;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse-slow 4s ease-in-out infinite;
+  }
+  
+  /* Elegant Line */
+  .elegant-line {
+    @apply h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent;
+  }
+  
+  /* Gold Text */
+  .text-gold {
+    color: hsl(var(--accent));
+  }
+  
+  /* Luxury Border */
+  .border-luxury {
+    border-image: linear-gradient(90deg, transparent, hsl(var(--accent)), transparent) 1;
   }
 }
 
 @layer utilities {
   .text-gradient {
-    background: var(--gradient-accent);
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(45 90% 70%) 0%, hsl(45 80% 50%) 50%, hsl(45 70% 40%) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -183,6 +234,10 @@ All colors MUST be HSL.
     box-shadow: var(--shadow-glow);
   }
   
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+  
   .transition-smooth {
     transition: var(--transition-smooth);
   }
@@ -190,15 +245,70 @@ All colors MUST be HSL.
   .transition-bounce {
     transition: var(--transition-bounce);
   }
+  
+  /* Luxury text shadow */
+  .text-shadow-luxury {
+    text-shadow: 0 0 40px hsl(45 80% 50% / 0.5);
+  }
+  
+  /* Perspective for 3D effects */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  /* Hide scrollbar */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @keyframes float {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33% { transform: translateY(-10px) rotate(1deg); }
-  66% { transform: translateY(5px) rotate(-1deg); }
+  25% { transform: translateY(-15px) rotate(1deg); }
+  50% { transform: translateY(-5px) rotate(-1deg); }
+  75% { transform: translateY(-20px) rotate(0.5deg); }
 }
 
 @keyframes glow {
-  from { box-shadow: 0 0 20px hsl(15 65% 65% / 0.3); }
-  to { box-shadow: 0 0 40px hsl(15 85% 75% / 0.6); }
+  from { 
+    box-shadow: 0 0 20px hsl(45 80% 50% / 0.2);
+    filter: brightness(1);
+  }
+  to { 
+    box-shadow: 0 0 60px hsl(45 80% 50% / 0.4);
+    filter: brightness(1.1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+/* Luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--accent) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--accent) / 0.5);
 }

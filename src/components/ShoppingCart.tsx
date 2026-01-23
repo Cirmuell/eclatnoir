@@ -1,6 +1,7 @@
-import { X, Plus, Minus, Trash2, ShoppingBag } from 'lucide-react';
+import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CartItem } from '@/types/product';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface ShoppingCartProps {
   isOpen: boolean;
@@ -21,127 +22,170 @@ export const ShoppingCart = ({
 }: ShoppingCartProps) => {
   const totalAmount = cartItems.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden">
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      
-      {/* Cart Panel */}
-      <div className="absolute right-0 top-0 h-full w-full max-w-md bg-background shadow-luxury">
-        {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-border">
-          <h2 className="text-xl font-bold flex items-center">
-            <ShoppingBag className="h-5 w-5 mr-2" />
-            Shopping Cart ({cartItems.length})
-          </h2>
-          <Button variant="ghost" size="icon" onClick={onClose}>
-            <X className="h-5 w-5" />
-          </Button>
-        </div>
-
-        {/* Cart Items */}
-        <div className="flex-1 overflow-y-auto p-6 max-h-[calc(100vh-200px)]">
-          {cartItems.length === 0 ? (
-            <div className="text-center py-16">
-              <ShoppingBag className="h-16 w-16 mx-auto mb-4 text-muted-foreground" />
-              <h3 className="text-lg font-semibold mb-2">Your cart is empty</h3>
-              <p className="text-muted-foreground mb-6">
-                Discover our beautiful collection and add items to your cart.
-              </p>
-              <Button onClick={onClose} className="btn-luxury">
-                Continue Shopping
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          {/* Backdrop */}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm" 
+            onClick={onClose} 
+          />
+          
+          {/* Cart Panel */}
+          <motion.div 
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+            className="fixed right-0 top-0 h-full w-full sm:w-[450px] max-w-full bg-card border-l border-border z-50 flex flex-col"
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between p-6 border-b border-border">
+              <h2 className="text-lg font-display flex items-center">
+                <ShoppingBag className="h-5 w-5 mr-3 text-accent" />
+                Your Cart
+                <span className="ml-2 text-muted-foreground text-sm">({cartItems.length})</span>
+              </h2>
+              <Button variant="ghost" size="icon" onClick={onClose} className="text-foreground/60 hover:text-foreground">
+                <X className="h-5 w-5" />
               </Button>
             </div>
-          ) : (
-            <div className="space-y-4">
-              {cartItems.map((item) => (
-                <div key={item.product.id} className="flex items-center space-x-4 p-4 border border-border rounded-xl bg-card">
-                  <img 
-                    src={item.product.image} 
-                    alt={item.product.name}
-                    className="w-16 h-16 object-cover rounded-lg"
-                  />
-                  
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-semibold text-sm mb-1 truncate">
-                      {item.product.name}
-                    </h4>
-                    <p className="text-muted-foreground text-xs mb-2">
-                      ${item.product.price} each
-                    </p>
-                    
-                    {/* Quantity Controls */}
-                    <div className="flex items-center space-x-2">
-                      <Button
-                        size="icon"
-                        variant="outline"
-                        className="h-8 w-8"
-                        onClick={() => onUpdateQuantity(item.product.id, Math.max(0, item.quantity - 1))}
-                      >
-                        <Minus className="h-3 w-3" />
-                      </Button>
-                      <span className="w-8 text-center text-sm font-medium">
-                        {item.quantity}
-                      </span>
-                      <Button
-                        size="icon"
-                        variant="outline"
-                        className="h-8 w-8"
-                        onClick={() => onUpdateQuantity(item.product.id, item.quantity + 1)}
-                      >
-                        <Plus className="h-3 w-3" />
-                      </Button>
-                    </div>
-                  </div>
-                  
-                  <div className="text-right">
-                    <p className="font-semibold mb-2">
-                      ${(item.product.price * item.quantity).toFixed(2)}
-                    </p>
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      className="h-8 w-8 text-destructive hover:text-destructive"
-                      onClick={() => onRemoveItem(item.product.id)}
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </Button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
 
-        {/* Footer */}
-        {cartItems.length > 0 && (
-          <div className="border-t border-border p-6 bg-muted/30">
-            <div className="flex justify-between items-center mb-4">
-              <span className="text-lg font-semibold">Total:</span>
-              <span className="text-2xl font-bold text-primary">
-                ${totalAmount.toFixed(2)}
-              </span>
+            {/* Cart Items */}
+            <div className="flex-1 overflow-y-auto p-6">
+              {cartItems.length === 0 ? (
+                <div className="text-center py-16">
+                  <ShoppingBag className="h-16 w-16 mx-auto mb-4 text-muted-foreground/30" />
+                  <h3 className="text-lg font-display mb-2">Your cart is empty</h3>
+                  <p className="text-muted-foreground text-sm mb-8 max-w-xs mx-auto">
+                    Discover our exquisite collection of fragrances and find your signature scent.
+                  </p>
+                  <Button onClick={onClose} className="btn-hero">
+                    Explore Collection
+                  </Button>
+                </div>
+              ) : (
+                <div className="space-y-6">
+                  {cartItems.map((item, index) => (
+                    <motion.div 
+                      key={item.product.id}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.1 }}
+                      className="flex gap-4 pb-6 border-b border-border/50"
+                    >
+                      <div className="w-20 h-24 flex-shrink-0 overflow-hidden">
+                        <img 
+                          src={item.product.image} 
+                          alt={item.product.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      
+                      <div className="flex-1 min-w-0">
+                        <p className="text-accent text-[10px] uppercase tracking-widest mb-1">
+                          {item.product.scent}
+                        </p>
+                        <h4 className="font-display text-sm mb-1 truncate">
+                          {item.product.name}
+                        </h4>
+                        {item.product.size && (
+                          <p className="text-muted-foreground text-xs mb-2">
+                            {item.product.size}
+                          </p>
+                        )}
+                        
+                        {/* Quantity Controls */}
+                        <div className="flex items-center space-x-3">
+                          <Button
+                            size="icon"
+                            variant="outline"
+                            className="h-7 w-7 border-border/50"
+                            onClick={() => onUpdateQuantity(item.product.id, Math.max(0, item.quantity - 1))}
+                          >
+                            <Minus className="h-3 w-3" />
+                          </Button>
+                          <span className="w-8 text-center text-sm">
+                            {item.quantity}
+                          </span>
+                          <Button
+                            size="icon"
+                            variant="outline"
+                            className="h-7 w-7 border-border/50"
+                            onClick={() => onUpdateQuantity(item.product.id, item.quantity + 1)}
+                          >
+                            <Plus className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      </div>
+                      
+                      <div className="text-right flex flex-col justify-between">
+                        <p className="font-light text-lg">
+                          ${(item.product.price * item.quantity).toFixed(0)}
+                        </p>
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                          onClick={() => onRemoveItem(item.product.id)}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              )}
             </div>
-            
-            <Button 
-              onClick={onCheckout}
-              className="w-full btn-hero mb-3"
-            >
-              Proceed to Checkout
-            </Button>
-            
-            <Button 
-              variant="outline" 
-              className="w-full"
-              onClick={onClose}
-            >
-              Continue Shopping
-            </Button>
-          </div>
-        )}
-      </div>
-    </div>
+
+            {/* Footer */}
+            {cartItems.length > 0 && (
+              <div className="border-t border-border p-6 bg-muted/30">
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-muted-foreground text-sm">Subtotal</span>
+                  <span className="text-lg font-light">
+                    ${totalAmount.toFixed(0)}
+                  </span>
+                </div>
+                <div className="flex justify-between items-center mb-6">
+                  <span className="text-muted-foreground text-sm">Shipping</span>
+                  <span className="text-sm text-accent">Complimentary</span>
+                </div>
+                
+                <div className="elegant-line mb-6" />
+                
+                <div className="flex justify-between items-center mb-6">
+                  <span className="uppercase tracking-widest text-xs">Total</span>
+                  <span className="text-2xl font-display text-accent">
+                    ${totalAmount.toFixed(0)}
+                  </span>
+                </div>
+                
+                <Button 
+                  onClick={onCheckout}
+                  className="w-full btn-hero group mb-3"
+                >
+                  Checkout
+                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                </Button>
+                
+                <Button 
+                  variant="ghost" 
+                  className="w-full text-muted-foreground hover:text-foreground text-xs uppercase tracking-widest"
+                  onClick={onClose}
+                >
+                  Continue Shopping
+                </Button>
+              </div>
+            )}
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
   );
 };
