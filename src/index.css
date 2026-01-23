@@ -202,9 +202,3 @@ All colors MUST be HSL.
   from { box-shadow: 0 0 20px hsl(15 65% 65% / 0.3); }
   to { box-shadow: 0 0 40px hsl(15 85% 75% / 0.6); }
 }
-
-/* Portfolio Page Styles */
-.portfolio-page .writing-mode-vertical {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-}

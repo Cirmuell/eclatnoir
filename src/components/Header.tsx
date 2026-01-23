@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { ShoppingBag, Menu, X, Search, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
 
 interface HeaderProps {
   cartItemCount: number;
@@ -23,17 +22,14 @@ export const Header = ({ cartItemCount, onCartClick }: HeaderProps) => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <Link to="/" className="text-foreground hover:text-primary transition-smooth font-medium">
-              Home
-            </Link>
-            <Link to="/portfolio" className="text-foreground hover:text-primary transition-smooth font-medium">
-              Portfolio
-            </Link>
             <a href="#slippers" className="text-foreground hover:text-primary transition-smooth font-medium">
               Slippers
             </a>
             <a href="#perfumes" className="text-foreground hover:text-primary transition-smooth font-medium">
               Perfumes
+            </a>
+            <a href="#collections" className="text-foreground hover:text-primary transition-smooth font-medium">
+              Collections
             </a>
             <a href="#about" className="text-foreground hover:text-primary transition-smooth font-medium">
               About
@@ -78,17 +74,14 @@ export const Header = ({ cartItemCount, onCartClick }: HeaderProps) => {
         {isMenuOpen && (
           <nav className="md:hidden mt-4 pb-4 border-t border-border pt-4 animate-fade-in">
             <div className="flex flex-col space-y-4">
-              <Link to="/" className="text-foreground hover:text-primary transition-smooth font-medium">
-                Home
-              </Link>
-              <Link to="/portfolio" className="text-foreground hover:text-primary transition-smooth font-medium">
-                Portfolio
-              </Link>
               <a href="#slippers" className="text-foreground hover:text-primary transition-smooth font-medium">
                 Slippers
               </a>
               <a href="#perfumes" className="text-foreground hover:text-primary transition-smooth font-medium">
                 Perfumes
+              </a>
+              <a href="#collections" className="text-foreground hover:text-primary transition-smooth font-medium">
+                Collections
               </a>
               <a href="#about" className="text-foreground hover:text-primary transition-smooth font-medium">
                 About
