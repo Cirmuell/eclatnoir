@@ -134,21 +134,21 @@
   /* Luxury Button Variants */
   .btn-hero {
     @apply font-semibold px-6 py-3 sm:px-8 sm:py-4 rounded-none border border-accent text-accent;
-    @apply hover:bg-accent hover:text-accent-foreground;
+    @apply hover:bg-accent hover:text-background;
     @apply transition-all duration-500 ease-out;
     @apply uppercase tracking-[0.2em] text-xs sm:text-sm;
   }
   
   .btn-luxury {
     @apply font-medium px-4 py-2 sm:px-6 sm:py-3;
-    @apply bg-gradient-to-r from-accent to-secondary text-accent-foreground;
+    @apply bg-gradient-to-r from-accent to-secondary text-background;
     @apply hover:shadow-gold hover:scale-105 active:scale-95;
     @apply transition-all duration-300;
     @apply uppercase tracking-widest text-xs;
   }
   
   .btn-ghost-luxury {
-    @apply text-foreground/80 hover:text-accent transition-all duration-300;
+    @apply text-foreground/80 hover:text-foreground hover:bg-accent/20 transition-all duration-300;
     @apply uppercase tracking-[0.15em] text-xs font-medium;
   }
   
