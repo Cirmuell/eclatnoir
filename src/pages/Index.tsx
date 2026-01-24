@@ -4,8 +4,11 @@ import { HeroSection } from '@/components/HeroSection';
 import { ProductGrid } from '@/components/ProductGrid';
 import { CollectionShowcase } from '@/components/CollectionShowcase';
 import { BrandStory } from '@/components/BrandStory';
+import { BrandVideo } from '@/components/BrandVideo';
 import { Footer } from '@/components/Footer';
 import { ShoppingCart } from '@/components/ShoppingCart';
+import { ProductDetailModal } from '@/components/ProductDetailModal';
+import { PageTransition } from '@/components/PageTransition';
 import { Product, CartItem } from '@/types/product';
 import { products } from '@/data/products';
 import { useToast } from '@/hooks/use-toast';
@@ -13,6 +16,7 @@ import { useToast } from '@/hooks/use-toast';
 const Index = () => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const { toast } = useToast();
 
   const handleAddToCart = (product: Product) => {
@@ -38,27 +42,36 @@ const Index = () => {
   };
 
   const handleQuickView = (product: Product) => {
-    toast({ title: product.name, description: product.description });
+    setSelectedProduct(product);
   };
 
   const handleCheckout = () => {
-    toast({ title: "Checkout", description: "Connect backend to enable payments.", variant: "destructive" });
+    toast({ title: "Checkout", description: "Sign in to complete your purchase.", variant: "destructive" });
   };
 
   const cartItemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header cartItemCount={cartItemCount} onCartClick={() => setIsCartOpen(true)} />
-      <main>
-        <HeroSection />
-        <ProductGrid products={products} onAddToCart={handleAddToCart} onQuickView={handleQuickView} />
-        <CollectionShowcase />
-        <BrandStory />
-      </main>
-      <Footer />
-      <ShoppingCart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} cartItems={cartItems} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCheckout={handleCheckout} />
-    </div>
+    <PageTransition>
+      <div className="min-h-screen bg-background">
+        <Header cartItemCount={cartItemCount} onCartClick={() => setIsCartOpen(true)} />
+        <main>
+          <HeroSection />
+          <ProductGrid products={products} onAddToCart={handleAddToCart} onQuickView={handleQuickView} />
+          <BrandVideo />
+          <CollectionShowcase />
+          <BrandStory />
+        </main>
+        <Footer />
+        <ShoppingCart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} cartItems={cartItems} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCheckout={handleCheckout} />
+        <ProductDetailModal 
+          product={selectedProduct} 
+          isOpen={!!selectedProduct} 
+          onClose={() => setSelectedProduct(null)} 
+          onAddToCart={handleAddToCart} 
+        />
+      </div>
+    </PageTransition>
   );
 };
 

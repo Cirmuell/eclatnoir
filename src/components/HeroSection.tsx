@@ -42,7 +42,7 @@ export const HeroSection = () => {
       ref={containerRef}
       className="relative min-h-[100svh] flex items-center justify-center overflow-hidden"
     >
-      {/* Animated Background */}
+      {/* Animated Background - z-0 */}
       <motion.div 
         className="absolute inset-0 z-0"
         style={{ scale }}
@@ -53,26 +53,26 @@ export const HeroSection = () => {
           className="w-full h-full object-cover"
           style={{ y }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-transparent to-background/60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-transparent to-background/70" />
       </motion.div>
 
-      {/* Floating Gold Particles */}
-      <div className="absolute inset-0 z-10 overflow-hidden pointer-events-none">
-        {[...Array(20)].map((_, i) => (
+      {/* Floating Gold Particles - z-[1] */}
+      <div className="absolute inset-0 z-[1] overflow-hidden pointer-events-none">
+        {[...Array(15)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-1 h-1 bg-accent/40 rounded-full"
+            className="absolute w-1 h-1 bg-accent/30 rounded-full"
             initial={{ 
               x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1000), 
               y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 800) 
             }}
             animate={{
               y: [null, -500],
-              opacity: [0, 1, 0]
+              opacity: [0, 0.6, 0]
             }}
             transition={{
-              duration: 8 + Math.random() * 4,
+              duration: 10 + Math.random() * 5,
               repeat: Infinity,
               delay: Math.random() * 5
             }}
@@ -84,9 +84,9 @@ export const HeroSection = () => {
         ))}
       </div>
 
-      {/* Main Content */}
+      {/* Main Content - z-[5] to stay above particles but below scroll indicator */}
       <motion.div 
-        className="container mx-auto px-4 z-20 text-center"
+        className="container mx-auto px-4 z-[5] text-center relative"
         style={{ opacity }}
       >
         <motion.div
@@ -154,12 +154,12 @@ export const HeroSection = () => {
         </motion.div>
       </motion.div>
 
-      {/* Scroll Indicator */}
+      {/* Scroll Indicator - z-[10] */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-[10]"
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}
@@ -171,23 +171,23 @@ export const HeroSection = () => {
         </motion.div>
       </motion.div>
 
-      {/* Decorative Frame */}
-      <div className="absolute inset-4 sm:inset-8 border border-accent/10 pointer-events-none z-10" />
+      {/* Decorative Frame - z-[2] */}
+      <div className="absolute inset-4 sm:inset-8 border border-accent/10 pointer-events-none z-[2]" />
       
-      {/* Corner Accents */}
-      <div className="absolute top-4 left-4 sm:top-8 sm:left-8 w-12 h-12 sm:w-16 sm:h-16 z-10 pointer-events-none">
+      {/* Corner Accents - z-[2] */}
+      <div className="absolute top-4 left-4 sm:top-8 sm:left-8 w-12 h-12 sm:w-16 sm:h-16 z-[2] pointer-events-none">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-accent/50 to-transparent" />
         <div className="absolute top-0 left-0 h-full w-px bg-gradient-to-b from-accent/50 to-transparent" />
       </div>
-      <div className="absolute top-4 right-4 sm:top-8 sm:right-8 w-12 h-12 sm:w-16 sm:h-16 z-10 pointer-events-none">
+      <div className="absolute top-4 right-4 sm:top-8 sm:right-8 w-12 h-12 sm:w-16 sm:h-16 z-[2] pointer-events-none">
         <div className="absolute top-0 right-0 w-full h-px bg-gradient-to-l from-accent/50 to-transparent" />
         <div className="absolute top-0 right-0 h-full w-px bg-gradient-to-b from-accent/50 to-transparent" />
       </div>
-      <div className="absolute bottom-4 left-4 sm:bottom-8 sm:left-8 w-12 h-12 sm:w-16 sm:h-16 z-10 pointer-events-none">
+      <div className="absolute bottom-4 left-4 sm:bottom-8 sm:left-8 w-12 h-12 sm:w-16 sm:h-16 z-[2] pointer-events-none">
         <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-accent/50 to-transparent" />
         <div className="absolute bottom-0 left-0 h-full w-px bg-gradient-to-t from-accent/50 to-transparent" />
       </div>
-      <div className="absolute bottom-4 right-4 sm:bottom-8 sm:right-8 w-12 h-12 sm:w-16 sm:h-16 z-10 pointer-events-none">
+      <div className="absolute bottom-4 right-4 sm:bottom-8 sm:right-8 w-12 h-12 sm:w-16 sm:h-16 z-[2] pointer-events-none">
         <div className="absolute bottom-0 right-0 w-full h-px bg-gradient-to-l from-accent/50 to-transparent" />
         <div className="absolute bottom-0 right-0 h-full w-px bg-gradient-to-t from-accent/50 to-transparent" />
       </div>
