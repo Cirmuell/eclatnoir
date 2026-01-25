@@ -81,7 +81,7 @@ export const Header = ({ cartItemCount, onCartClick }: HeaderProps) => {
             <Link to="/about" className="btn-ghost-luxury">
               Maison
             </Link>
-            <Link to="/auth">
+            <Link to="/profile">
               <Button 
                 variant="ghost" 
                 size="icon" 
