@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { ProductCard } from '@/components/ProductCard';
+import { ProductCard3D } from '@/components/ProductCard3D';
 import { ShoppingCart } from '@/components/ShoppingCart';
-import { ProductDetailModal } from '@/components/ProductDetailModal';
 import { PageTransition } from '@/components/PageTransition';
 import { Product, CartItem } from '@/types/product';
 import { products } from '@/data/products';
@@ -13,7 +12,6 @@ import { motion } from 'framer-motion';
 const Shop = () => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [filter, setFilter] = useState<'all' | 'perfume' | 'collection'>('all');
   const { toast } = useToast();
 
@@ -34,7 +32,6 @@ const Shop = () => {
   };
 
   const handleRemoveItem = (productId: string) => setCartItems(prev => prev.filter(item => item.product.id !== productId));
-  const handleQuickView = (product: Product) => setSelectedProduct(product);
   const handleCheckout = () => toast({ title: "Checkout", description: "Sign in to complete your purchase.", variant: "destructive" });
 
   return (
@@ -65,19 +62,22 @@ const Shop = () => {
               ))}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {filteredProducts.map(product => <ProductCard key={product.id} product={product} onAddToCart={handleAddToCart} onQuickView={handleQuickView} />)}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+              {filteredProducts.map((product, index) => (
+                <motion.div
+                  key={product.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.05 }}
+                >
+                  <ProductCard3D product={product} onAddToCart={handleAddToCart} />
+                </motion.div>
+              ))}
             </div>
           </div>
         </main>
         <Footer />
         <ShoppingCart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} cartItems={cartItems} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCheckout={handleCheckout} />
-        <ProductDetailModal 
-          product={selectedProduct} 
-          isOpen={!!selectedProduct} 
-          onClose={() => setSelectedProduct(null)} 
-          onAddToCart={handleAddToCart} 
-        />
       </div>
     </PageTransition>
   );

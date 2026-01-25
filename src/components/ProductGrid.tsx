@@ -2,13 +2,13 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { ProductCard } from './ProductCard';
+import { ProductCard3D } from './ProductCard3D';
 import { Product } from '@/types/product';
 
 interface ProductGridProps {
   products: Product[];
   onAddToCart: (product: Product) => void;
-  onQuickView: (product: Product) => void;
+  onQuickView?: (product: Product) => void;
 }
 
 export const ProductGrid = ({ products, onAddToCart, onQuickView }: ProductGridProps) => {
@@ -46,7 +46,7 @@ export const ProductGrid = ({ products, onAddToCart, onQuickView }: ProductGridP
         </motion.div>
 
         {/* Products Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {featuredProducts.map((product, index) => (
             <motion.div
               key={product.id}
@@ -55,10 +55,9 @@ export const ProductGrid = ({ products, onAddToCart, onQuickView }: ProductGridP
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
             >
-              <ProductCard
+              <ProductCard3D
                 product={product}
                 onAddToCart={onAddToCart}
-                onQuickView={onQuickView}
               />
             </motion.div>
           ))}
