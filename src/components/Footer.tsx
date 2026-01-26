@@ -72,7 +72,7 @@ export const Footer = () => {
               <li><Link to="/shop" className="text-muted-foreground hover:text-foreground transition-colors text-sm">All Fragrances</Link></li>
               <li><Link to="/collections" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Collections</Link></li>
               <li><Link to="/shop" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Gift Sets</Link></li>
-              <li><Link to="/shop" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Discovery Sets</Link></li>
+              <li><Link to="/orders" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Track Order</Link></li>
             </ul>
           </div>
 
@@ -91,10 +91,10 @@ export const Footer = () => {
           <div>
             <h4 className="uppercase tracking-widest text-xs text-accent mb-4">Support</h4>
             <ul className="space-y-3">
-              <li><Link to="/about" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Contact</Link></li>
-              <li><Link to="/about" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Shipping</Link></li>
-              <li><Link to="/about" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Returns</Link></li>
-              <li><Link to="/about" className="text-muted-foreground hover:text-foreground transition-colors text-sm">FAQ</Link></li>
+              <li><Link to="/contact" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Contact</Link></li>
+              <li><Link to="/shipping" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Shipping</Link></li>
+              <li><Link to="/faq" className="text-muted-foreground hover:text-foreground transition-colors text-sm">FAQ</Link></li>
+              <li><Link to="/orders" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Order Tracking</Link></li>
             </ul>
           </div>
         </div>
@@ -106,8 +106,8 @@ export const Footer = () => {
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
             <p>© 2024 Éclat Noir. All rights reserved.</p>
             <div className="flex gap-6">
-              <Link to="/about" className="hover:text-foreground transition-colors">Privacy Policy</Link>
-              <Link to="/about" className="hover:text-foreground transition-colors">Terms of Service</Link>
+              <Link to="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</Link>
+              <Link to="/terms" className="hover:text-foreground transition-colors">Terms of Service</Link>
             </div>
           </div>
         </div>
