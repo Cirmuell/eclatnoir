@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { ProductCard3D } from '@/components/ProductCard3D';
+import { ProductCard } from '@/components/ProductCard';
+import { ProductDetailModal } from '@/components/ProductDetailModal';
 import { ShoppingCart } from '@/components/ShoppingCart';
 import { PageTransition } from '@/components/PageTransition';
 import { Product, CartItem } from '@/types/product';
@@ -12,6 +13,7 @@ import { motion } from 'framer-motion';
 const Shop = () => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [filter, setFilter] = useState<'all' | 'perfume' | 'collection'>('all');
   const { toast } = useToast();
 
@@ -70,7 +72,7 @@ const Shop = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.05 }}
                 >
-                  <ProductCard3D product={product} onAddToCart={handleAddToCart} />
+                  <ProductCard product={product} onAddToCart={handleAddToCart} onQuickView={setSelectedProduct} />
                 </motion.div>
               ))}
             </div>
@@ -78,6 +80,7 @@ const Shop = () => {
         </main>
         <Footer />
         <ShoppingCart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} cartItems={cartItems} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCheckout={handleCheckout} />
+        <ProductDetailModal product={selectedProduct} isOpen={!!selectedProduct} onClose={() => setSelectedProduct(null)} onAddToCart={handleAddToCart} />
       </div>
     </PageTransition>
   );
