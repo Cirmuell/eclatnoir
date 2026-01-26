@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { ProductCard3D } from './ProductCard3D';
+import { ProductCard } from './ProductCard';
+import { ProductDetailModal } from './ProductDetailModal';
 import { Product } from '@/types/product';
 
 interface ProductGridProps {
@@ -11,8 +13,9 @@ interface ProductGridProps {
   onQuickView?: (product: Product) => void;
 }
 
-export const ProductGrid = ({ products, onAddToCart, onQuickView }: ProductGridProps) => {
+export const ProductGrid = ({ products, onAddToCart }: ProductGridProps) => {
   const featuredProducts = products.filter(p => p.featured).slice(0, 4);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   return (
     <section className="py-16 sm:py-24 bg-background relative">
@@ -55,9 +58,10 @@ export const ProductGrid = ({ products, onAddToCart, onQuickView }: ProductGridP
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
             >
-              <ProductCard3D
+              <ProductCard
                 product={product}
                 onAddToCart={onAddToCart}
+                onQuickView={setSelectedProduct}
               />
             </motion.div>
           ))}
@@ -79,6 +83,13 @@ export const ProductGrid = ({ products, onAddToCart, onQuickView }: ProductGridP
           </Link>
         </motion.div>
       </div>
+
+      <ProductDetailModal
+        product={selectedProduct}
+        isOpen={!!selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+        onAddToCart={onAddToCart}
+      />
     </section>
   );
 };
