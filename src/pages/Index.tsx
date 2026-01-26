@@ -51,7 +51,7 @@ const Index = () => {
         <main>
           <HeroSection />
           <ProductGrid products={products} onAddToCart={handleAddToCart} />
-          <CollectionShowcase />
+          <CollectionShowcase onAddToCart={handleAddToCart} />
           <BrandStory />
         </main>
         <Footer />

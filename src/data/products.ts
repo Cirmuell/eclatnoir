@@ -1,12 +1,19 @@
 import { Product } from '@/types/product';
-import perfumeImage from '@/assets/perfume-1.jpg';
+import noirEternelImg from '@/assets/perfume-noir-eternel.jpg';
+import veloursDoréImg from '@/assets/perfume-velours-dore.jpg';
+import jardinSecretImg from '@/assets/perfume-jardin-secret.jpg';
+import oudImperialImg from '@/assets/perfume-oud-imperial.jpg';
+import lumiereBlancheImg from '@/assets/perfume-lumiere-blanche.jpg';
+import boisPrecieuxImg from '@/assets/perfume-bois-precieux.jpg';
+import roseAbsolueImg from '@/assets/perfume-rose-absolue.jpg';
+import minuitParisImg from '@/assets/perfume-minuit-paris.jpg';
 
 export const products: Product[] = [
   {
     id: '1',
     name: 'Noir Éternel',
     price: 395,
-    image: perfumeImage,
+    image: noirEternelImg,
     category: 'perfume',
     description: 'A mysterious journey through ancient forests and midnight gardens. Captivating darkness meets eternal elegance.',
     inStock: true,
@@ -24,7 +31,7 @@ export const products: Product[] = [
     id: '2',
     name: 'Velours Doré',
     price: 450,
-    image: perfumeImage,
+    image: veloursDoréImg,
     category: 'perfume',
     description: 'Liquid gold captured in a bottle. Rich, opulent, and unforgettable—for those who command attention.',
     inStock: true,
@@ -42,7 +49,7 @@ export const products: Product[] = [
     id: '3',
     name: 'Jardin Secret',
     price: 325,
-    image: perfumeImage,
+    image: jardinSecretImg,
     category: 'perfume',
     description: 'Whispers of a hidden garden at dawn. Fresh, romantic, and utterly enchanting.',
     inStock: true,
@@ -59,7 +66,7 @@ export const products: Product[] = [
     id: '4',
     name: 'Oud Impérial',
     price: 595,
-    image: perfumeImage,
+    image: oudImperialImg,
     category: 'collection',
     description: 'The crown jewel of our collection. Rare oud from the heart of Assam, aged to perfection.',
     inStock: true,
@@ -77,7 +84,7 @@ export const products: Product[] = [
     id: '5',
     name: 'Lumière Blanche',
     price: 285,
-    image: perfumeImage,
+    image: lumiereBlancheImg,
     category: 'perfume',
     description: 'Pure white light in fragrance form. Clean, luminous, and timelessly sophisticated.',
     inStock: true,
@@ -94,7 +101,7 @@ export const products: Product[] = [
     id: '6',
     name: 'Bois Précieux',
     price: 425,
-    image: perfumeImage,
+    image: boisPrecieuxImg,
     category: 'collection',
     description: 'A symphony of the world\'s most precious woods. Masculine elegance redefined.',
     inStock: true,
@@ -111,7 +118,7 @@ export const products: Product[] = [
     id: '7',
     name: 'Rose Absolue',
     price: 375,
-    image: perfumeImage,
+    image: roseAbsolueImg,
     category: 'perfume',
     description: 'Ten thousand roses distilled into one extraordinary essence. Pure, bold, iconic.',
     inStock: false,
@@ -128,7 +135,7 @@ export const products: Product[] = [
     id: '8',
     name: 'Minuit à Paris',
     price: 465,
-    image: perfumeImage,
+    image: minuitParisImg,
     category: 'collection',
     description: 'The essence of Parisian nights. Mysterious, seductive, and impossibly chic.',
     inStock: true,
