@@ -11,9 +11,16 @@ interface ProductGridProps {
   products: Product[];
   onAddToCart: (product: Product) => void;
   onQuickView?: (product: Product) => void;
+  isInWishlist?: (productId: string) => boolean;
+  onToggleWishlist?: (productId: string, productName: string) => void;
 }
 
-export const ProductGrid = ({ products, onAddToCart }: ProductGridProps) => {
+export const ProductGrid = ({ 
+  products, 
+  onAddToCart,
+  isInWishlist,
+  onToggleWishlist
+}: ProductGridProps) => {
   const featuredProducts = products.filter(p => p.featured).slice(0, 4);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
@@ -62,6 +69,8 @@ export const ProductGrid = ({ products, onAddToCart }: ProductGridProps) => {
                 product={product}
                 onAddToCart={onAddToCart}
                 onQuickView={setSelectedProduct}
+                isInWishlist={isInWishlist?.(product.id)}
+                onToggleWishlist={onToggleWishlist}
               />
             </motion.div>
           ))}
