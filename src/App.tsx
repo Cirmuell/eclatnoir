@@ -16,6 +16,11 @@ import FAQ from "./pages/FAQ";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Orders from "./pages/Orders";
+import Checkout from "./pages/Checkout";
+import Craftsmanship from "./pages/Craftsmanship";
+import Ingredients from "./pages/Ingredients";
+import Sustainability from "./pages/Sustainability";
+import GiftSets from "./pages/GiftSets";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -38,6 +43,11 @@ const AnimatedRoutes = () => {
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/orders" element={<Orders />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/craftsmanship" element={<Craftsmanship />} />
+        <Route path="/ingredients" element={<Ingredients />} />
+        <Route path="/sustainability" element={<Sustainability />} />
+        <Route path="/gift-sets" element={<GiftSets />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </AnimatePresence>

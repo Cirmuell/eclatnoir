@@ -7,9 +7,17 @@ interface ProductCardProps {
   product: Product;
   onAddToCart: (product: Product) => void;
   onQuickView: (product: Product) => void;
+  isInWishlist?: boolean;
+  onToggleWishlist?: (productId: string, productName: string) => void;
 }
 
-export const ProductCard = ({ product, onAddToCart, onQuickView }: ProductCardProps) => {
+export const ProductCard = ({ 
+  product, 
+  onAddToCart, 
+  onQuickView,
+  isInWishlist = false,
+  onToggleWishlist
+}: ProductCardProps) => {
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
@@ -32,15 +40,15 @@ export const ProductCard = ({ product, onAddToCart, onQuickView }: ProductCardPr
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
         
-        {/* Overlay Actions */}
-        <div className="absolute inset-0 bg-background/40 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center">
+        {/* Overlay Actions - Improved contrast */}
+        <div className="absolute inset-0 bg-background/70 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center backdrop-blur-sm">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileHover={{ opacity: 1, y: 0 }}
             className="flex flex-col gap-3"
           >
             <Button 
-              className="btn-luxury"
+              className="bg-accent text-background hover:bg-accent/90 font-medium uppercase tracking-widest text-xs px-6 py-3"
               onClick={(e) => {
                 e.stopPropagation();
                 onAddToCart(product);
@@ -50,7 +58,7 @@ export const ProductCard = ({ product, onAddToCart, onQuickView }: ProductCardPr
             </Button>
             <Button 
               variant="outline"
-              className="border-foreground/30 text-foreground hover:border-accent hover:text-accent uppercase tracking-widest text-xs"
+              className="border-foreground bg-background/80 text-foreground hover:bg-foreground hover:text-background uppercase tracking-widest text-xs"
               onClick={(e) => {
                 e.stopPropagation();
                 onQuickView(product);
@@ -66,10 +74,17 @@ export const ProductCard = ({ product, onAddToCart, onQuickView }: ProductCardPr
         <Button 
           size="icon" 
           variant="ghost" 
-          className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 text-foreground/70 hover:text-accent bg-background/20 backdrop-blur-sm"
-          onClick={(e) => e.stopPropagation()}
+          className={`absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 backdrop-blur-sm ${
+            isInWishlist 
+              ? 'text-accent bg-background/80 hover:bg-background' 
+              : 'text-foreground bg-background/60 hover:bg-background/80 hover:text-accent'
+          }`}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleWishlist?.(product.id, product.name);
+          }}
         >
-          <Heart className="h-4 w-4" />
+          <Heart className={`h-4 w-4 ${isInWishlist ? 'fill-accent' : ''}`} />
         </Button>
 
         {/* Featured Badge */}

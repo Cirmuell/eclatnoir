@@ -1,45 +1,44 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductDetailModal } from '@/components/ProductDetailModal';
 import { ShoppingCart } from '@/components/ShoppingCart';
 import { PageTransition } from '@/components/PageTransition';
-import { Product, CartItem } from '@/types/product';
+import { Product } from '@/types/product';
 import { products } from '@/data/products';
-import { useToast } from '@/hooks/use-toast';
+import { useCart } from '@/hooks/useCart';
+import { useWishlist } from '@/hooks/useWishlist';
 import { motion } from 'framer-motion';
 
 const Shop = () => {
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [isCartOpen, setIsCartOpen] = useState(false);
+  const navigate = useNavigate();
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [filter, setFilter] = useState<'all' | 'perfume' | 'collection'>('all');
-  const { toast } = useToast();
+  
+  const { 
+    cartItems, 
+    isCartOpen, 
+    setIsCartOpen, 
+    handleAddToCart, 
+    handleUpdateQuantity, 
+    handleRemoveItem, 
+    cartItemCount 
+  } = useCart();
+  const { isInWishlist, toggleWishlist } = useWishlist();
 
   const filteredProducts = products.filter(p => filter === 'all' || p.category === filter);
 
-  const handleAddToCart = (product: Product) => {
-    setCartItems(prev => {
-      const existing = prev.find(item => item.product.id === product.id);
-      if (existing) return prev.map(item => item.product.id === product.id ? { ...item, quantity: item.quantity + 1 } : item);
-      return [...prev, { product, quantity: 1 }];
-    });
-    toast({ title: "Added to cart", description: `${product.name} added.` });
+  const handleCheckout = () => {
+    setIsCartOpen(false);
+    navigate('/checkout');
   };
-
-  const handleUpdateQuantity = (productId: string, quantity: number) => {
-    if (quantity === 0) { setCartItems(prev => prev.filter(item => item.product.id !== productId)); return; }
-    setCartItems(prev => prev.map(item => item.product.id === productId ? { ...item, quantity } : item));
-  };
-
-  const handleRemoveItem = (productId: string) => setCartItems(prev => prev.filter(item => item.product.id !== productId));
-  const handleCheckout = () => toast({ title: "Checkout", description: "Sign in to complete your purchase.", variant: "destructive" });
 
   return (
     <PageTransition>
       <div className="min-h-screen bg-background">
-        <Header cartItemCount={cartItems.reduce((s, i) => s + i.quantity, 0)} onCartClick={() => setIsCartOpen(true)} />
+        <Header cartItemCount={cartItemCount} onCartClick={() => setIsCartOpen(true)} />
         <main className="pt-24 sm:pt-32 pb-16">
           <div className="container mx-auto px-4">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
@@ -72,15 +71,33 @@ const Shop = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.05 }}
                 >
-                  <ProductCard product={product} onAddToCart={handleAddToCart} onQuickView={setSelectedProduct} />
+                  <ProductCard 
+                    product={product} 
+                    onAddToCart={handleAddToCart} 
+                    onQuickView={setSelectedProduct}
+                    isInWishlist={isInWishlist(product.id)}
+                    onToggleWishlist={toggleWishlist}
+                  />
                 </motion.div>
               ))}
             </div>
           </div>
         </main>
         <Footer />
-        <ShoppingCart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} cartItems={cartItems} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCheckout={handleCheckout} />
-        <ProductDetailModal product={selectedProduct} isOpen={!!selectedProduct} onClose={() => setSelectedProduct(null)} onAddToCart={handleAddToCart} />
+        <ShoppingCart 
+          isOpen={isCartOpen} 
+          onClose={() => setIsCartOpen(false)} 
+          cartItems={cartItems} 
+          onUpdateQuantity={handleUpdateQuantity} 
+          onRemoveItem={handleRemoveItem} 
+          onCheckout={handleCheckout} 
+        />
+        <ProductDetailModal 
+          product={selectedProduct} 
+          isOpen={!!selectedProduct} 
+          onClose={() => setSelectedProduct(null)} 
+          onAddToCart={handleAddToCart} 
+        />
       </div>
     </PageTransition>
   );

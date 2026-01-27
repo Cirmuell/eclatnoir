@@ -130,15 +130,15 @@ export const HeroSection = () => {
             Artisan Parfumerie • Est. 1892
           </motion.p>
           
-          {/* Main Heading */}
+          {/* Main Heading - Using golden ratio scale */}
           <motion.h1 
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.5 }}
-            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-light mb-4 sm:mb-6 leading-[0.9]"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-light mb-3 sm:mb-4 leading-[0.95]"
           >
             <span className="block text-foreground">The Art of</span>
-            <span className="block text-gradient-gold mt-2">Timeless</span>
+            <span className="block text-gradient-gold mt-1">Timeless</span>
             <span className="block text-foreground/80 font-extralight">Elegance</span>
           </motion.h1>
           
@@ -147,18 +147,18 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
-            className="text-base sm:text-lg md:text-xl text-foreground/70 max-w-xl mx-auto mb-8 sm:mb-12 px-4 leading-relaxed font-light"
+            className="text-sm sm:text-base md:text-lg text-foreground/70 max-w-lg mx-auto mb-6 sm:mb-8 px-4 leading-relaxed font-light"
           >
             Exceptional fragrances crafted from the world's rarest ingredients. 
             Each bottle tells a story of heritage and refined luxury.
           </motion.p>
           
-          {/* CTA Buttons */}
+          {/* CTA Buttons - Positioned clearly above scroll indicator */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-16 sm:mb-20"
           >
             <Link to="/shop">
               <Button className="btn-hero group w-full sm:w-auto">

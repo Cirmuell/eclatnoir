@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Header } from '@/components/Header';
 import { HeroSection } from '@/components/HeroSection';
 import { ProductGrid } from '@/components/ProductGrid';
@@ -7,42 +7,27 @@ import { BrandStory } from '@/components/BrandStory';
 import { Footer } from '@/components/Footer';
 import { ShoppingCart } from '@/components/ShoppingCart';
 import { PageTransition } from '@/components/PageTransition';
-import { Product, CartItem } from '@/types/product';
 import { products } from '@/data/products';
-import { useToast } from '@/hooks/use-toast';
+import { useCart } from '@/hooks/useCart';
+import { useWishlist } from '@/hooks/useWishlist';
 
 const Index = () => {
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const { toast } = useToast();
-
-  const handleAddToCart = (product: Product) => {
-    setCartItems(prev => {
-      const existingItem = prev.find(item => item.product.id === product.id);
-      if (existingItem) {
-        return prev.map(item =>
-          item.product.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
-        );
-      }
-      return [...prev, { product, quantity: 1 }];
-    });
-    toast({ title: "Added to cart", description: `${product.name} has been added.` });
-  };
-
-  const handleUpdateQuantity = (productId: string, quantity: number) => {
-    if (quantity === 0) { handleRemoveItem(productId); return; }
-    setCartItems(prev => prev.map(item => item.product.id === productId ? { ...item, quantity } : item));
-  };
-
-  const handleRemoveItem = (productId: string) => {
-    setCartItems(prev => prev.filter(item => item.product.id !== productId));
-  };
+  const navigate = useNavigate();
+  const { 
+    cartItems, 
+    isCartOpen, 
+    setIsCartOpen, 
+    handleAddToCart, 
+    handleUpdateQuantity, 
+    handleRemoveItem, 
+    cartItemCount 
+  } = useCart();
+  const { isInWishlist, toggleWishlist } = useWishlist();
 
   const handleCheckout = () => {
-    toast({ title: "Checkout", description: "Sign in to complete your purchase.", variant: "destructive" });
+    setIsCartOpen(false);
+    navigate('/checkout');
   };
-
-  const cartItemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <PageTransition>
@@ -50,12 +35,24 @@ const Index = () => {
         <Header cartItemCount={cartItemCount} onCartClick={() => setIsCartOpen(true)} />
         <main>
           <HeroSection />
-          <ProductGrid products={products} onAddToCart={handleAddToCart} />
+          <ProductGrid 
+            products={products} 
+            onAddToCart={handleAddToCart}
+            isInWishlist={isInWishlist}
+            onToggleWishlist={toggleWishlist}
+          />
           <CollectionShowcase onAddToCart={handleAddToCart} />
           <BrandStory />
         </main>
         <Footer />
-        <ShoppingCart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} cartItems={cartItems} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCheckout={handleCheckout} />
+        <ShoppingCart 
+          isOpen={isCartOpen} 
+          onClose={() => setIsCartOpen(false)} 
+          cartItems={cartItems} 
+          onUpdateQuantity={handleUpdateQuantity} 
+          onRemoveItem={handleRemoveItem} 
+          onCheckout={handleCheckout} 
+        />
       </div>
     </PageTransition>
   );
