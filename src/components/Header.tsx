@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShoppingBag, Menu, X, Search, User } from 'lucide-react';
+import { ShoppingBag, Search, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ProductSearch } from './ProductSearch';
 
 interface HeaderProps {
   cartItemCount: number;
@@ -138,13 +139,7 @@ export const Header = ({ cartItemCount, onCartClick }: HeaderProps) => {
                   <User className="h-4 w-4" />
                 </Button>
               </Link>
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="text-foreground/80 hover:text-foreground hover:bg-accent/20 transition-colors w-10 h-10"
-              >
-                <Search className="h-4 w-4" />
-              </Button>
+              <ProductSearch className="w-64" />
               <Button 
                 variant="ghost" 
                 size="icon" 

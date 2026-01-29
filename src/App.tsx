@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 import Shop from "./pages/Shop";
 import Collections from "./pages/Collections";
@@ -17,9 +18,6 @@ import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Orders from "./pages/Orders";
 import Checkout from "./pages/Checkout";
-import Craftsmanship from "./pages/Craftsmanship";
-import Ingredients from "./pages/Ingredients";
-import Sustainability from "./pages/Sustainability";
 import GiftSets from "./pages/GiftSets";
 import NotFound from "./pages/NotFound";
 
@@ -44,9 +42,6 @@ const AnimatedRoutes = () => {
         <Route path="/terms" element={<Terms />} />
         <Route path="/orders" element={<Orders />} />
         <Route path="/checkout" element={<Checkout />} />
-        <Route path="/craftsmanship" element={<Craftsmanship />} />
-        <Route path="/ingredients" element={<Ingredients />} />
-        <Route path="/sustainability" element={<Sustainability />} />
         <Route path="/gift-sets" element={<GiftSets />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
@@ -60,6 +55,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <AnimatedRoutes />
       </BrowserRouter>
     </TooltipProvider>

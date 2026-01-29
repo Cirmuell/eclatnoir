@@ -81,9 +81,9 @@ export const Footer = () => {
             <h4 className="uppercase tracking-widest text-xs text-accent mb-4">Maison</h4>
             <ul className="space-y-3">
               <li><Link to="/about" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Our Story</Link></li>
-              <li><Link to="/craftsmanship" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Craftsmanship</Link></li>
-              <li><Link to="/ingredients" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Ingredients</Link></li>
-              <li><Link to="/sustainability" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Sustainability</Link></li>
+              <li><Link to="/about#craftsmanship" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Craftsmanship</Link></li>
+              <li><Link to="/about#ingredients" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Ingredients</Link></li>
+              <li><Link to="/about#sustainability" className="text-muted-foreground hover:text-foreground transition-colors text-sm">Sustainability</Link></li>
             </ul>
           </div>
 

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { PageTransition } from '@/components/PageTransition';
@@ -6,19 +5,20 @@ import { ShoppingCart } from '@/components/ShoppingCart';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/hooks/useCart';
 import { motion } from 'framer-motion';
-import { Gift, Star, ArrowRight } from 'lucide-react';
+import { Gift, Star, ArrowRight, Sparkles, Crown } from 'lucide-react';
 import { Product } from '@/types/product';
+import { useNavigate } from 'react-router-dom';
 
-import perfumeNoirEternel from '@/assets/perfume-noir-eternel.jpg';
-import perfumeVeloursDore from '@/assets/perfume-velours-dore.jpg';
-import perfumeJardinSecret from '@/assets/perfume-jardin-secret.jpg';
+import giftDiscoveryImg from '@/assets/gift-discovery.jpg';
+import giftSignatureImg from '@/assets/gift-signature.jpg';
+import giftUltimateImg from '@/assets/gift-ultimate.jpg';
 
 const giftSets: Product[] = [
   {
     id: 'gift-discovery',
     name: 'Discovery Collection',
     price: 195,
-    image: perfumeNoirEternel,
+    image: giftDiscoveryImg,
     category: 'collection',
     description: 'Experience our signature fragrances with this curated selection of five 10ml travel sprays. The perfect introduction to our house.',
     inStock: true,
@@ -29,7 +29,7 @@ const giftSets: Product[] = [
     id: 'gift-signature',
     name: 'Signature Gift Set',
     price: 385,
-    image: perfumeVeloursDore,
+    image: giftSignatureImg,
     category: 'collection',
     description: 'A full-size eau de parfum paired with matching body lotion and shower gel. Presented in our iconic black lacquer box.',
     inStock: true,
@@ -40,7 +40,7 @@ const giftSets: Product[] = [
     id: 'gift-ultimate',
     name: 'Ultimate Luxury',
     price: 695,
-    image: perfumeJardinSecret,
+    image: giftUltimateImg,
     category: 'collection',
     description: 'The complete experience: 100ml parfum, candle, body collection, and an exclusive leather travel case. Limited edition.',
     inStock: true,
@@ -50,12 +50,20 @@ const giftSets: Product[] = [
 ];
 
 const GiftSets = () => {
+  const navigate = useNavigate();
   const { cartItems, isCartOpen, setIsCartOpen, handleAddToCart, handleUpdateQuantity, handleRemoveItem, cartItemCount } = useCart();
 
   const handleCheckout = () => {
     setIsCartOpen(false);
-    window.location.href = '/checkout';
+    navigate('/checkout');
   };
+
+  const features = [
+    { icon: Gift, label: 'Luxury Packaging', description: 'Elegant black lacquer boxes' },
+    { icon: Star, label: 'Complimentary Gift Wrap', description: 'Premium satin ribbons' },
+    { icon: Sparkles, label: 'Personalization', description: 'Custom engraving available' },
+    { icon: Crown, label: 'Free Express Delivery', description: 'Worldwide shipping' }
+  ];
 
   return (
     <PageTransition>
@@ -86,22 +94,27 @@ const GiftSets = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="grid grid-cols-3 gap-4 sm:gap-8 max-w-2xl mx-auto mb-16"
+              className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mb-20"
             >
-              {[
-                { icon: Gift, label: 'Luxury Packaging' },
-                { icon: Star, label: 'Complimentary Gift Wrap' },
-                { icon: ArrowRight, label: 'Free Express Delivery' }
-              ].map((feature, i) => (
-                <div key={feature.label} className="text-center">
-                  <feature.icon className="w-6 h-6 text-accent mx-auto mb-2" />
-                  <p className="text-xs text-muted-foreground">{feature.label}</p>
-                </div>
+              {features.map((feature, i) => (
+                <motion.div 
+                  key={feature.label} 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 + i * 0.1 }}
+                  className="text-center group"
+                >
+                  <div className="w-14 h-14 mx-auto mb-4 border border-accent/30 flex items-center justify-center group-hover:bg-accent/10 transition-colors">
+                    <feature.icon className="w-6 h-6 text-accent" />
+                  </div>
+                  <p className="text-sm font-display mb-1">{feature.label}</p>
+                  <p className="text-xs text-muted-foreground">{feature.description}</p>
+                </motion.div>
               ))}
             </motion.div>
 
             {/* Gift Sets Grid */}
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-3 gap-8 mb-20">
               {giftSets.map((set, index) => (
                 <motion.div
                   key={set.id}
@@ -147,12 +160,57 @@ const GiftSets = () => {
               ))}
             </div>
 
+            {/* Why Gift Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-card border border-border/30 p-8 sm:p-12 mb-16"
+            >
+              <div className="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                  <p className="text-accent uppercase tracking-[0.3em] text-xs mb-4">The Perfect Present</p>
+                  <h3 className="text-2xl sm:text-3xl font-display font-light mb-6">
+                    A Gift That <span className="text-gradient-gold">Transcends</span>
+                  </h3>
+                  <p className="text-muted-foreground mb-4 leading-relaxed">
+                    Every Éclat Noir gift set is more than a present—it's an invitation 
+                    into a world of unparalleled luxury. From the moment the recipient 
+                    unwraps our signature black lacquer box, they embark on a sensory 
+                    journey that will be remembered forever.
+                  </p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Our concierge team can personalize your gift with custom engraving, 
+                    handwritten cards, and bespoke arrangements for any occasion.
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="bg-background border border-border/30 p-6 text-center">
+                    <p className="text-3xl font-display text-accent mb-2">24h</p>
+                    <p className="text-xs uppercase tracking-wider text-muted-foreground">Express Delivery</p>
+                  </div>
+                  <div className="bg-background border border-border/30 p-6 text-center">
+                    <p className="text-3xl font-display text-accent mb-2">100%</p>
+                    <p className="text-xs uppercase tracking-wider text-muted-foreground">Gift Wrapped</p>
+                  </div>
+                  <div className="bg-background border border-border/30 p-6 text-center">
+                    <p className="text-3xl font-display text-accent mb-2">Free</p>
+                    <p className="text-xs uppercase tracking-wider text-muted-foreground">Personalization</p>
+                  </div>
+                  <div className="bg-background border border-border/30 p-6 text-center">
+                    <p className="text-3xl font-display text-accent mb-2">30</p>
+                    <p className="text-xs uppercase tracking-wider text-muted-foreground">Day Returns</p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
             {/* Personalization CTA */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="mt-20 bg-card border border-border/30 p-8 sm:p-12 text-center"
+              className="bg-accent/5 border border-accent/20 p-8 sm:p-12 text-center"
             >
               <Gift className="w-12 h-12 text-accent mx-auto mb-6" />
               <h3 className="text-2xl font-display mb-4">Bespoke Gifting Service</h3>
@@ -162,6 +220,7 @@ const GiftSets = () => {
               </p>
               <Button variant="outline" className="border-accent text-accent hover:bg-accent hover:text-background">
                 Contact Concierge
+                <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </motion.div>
           </div>

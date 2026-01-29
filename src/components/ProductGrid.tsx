@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -84,12 +83,13 @@ export const ProductGrid = ({
           transition={{ duration: 0.6, delay: 0.4 }}
           className="text-center mt-12 sm:mt-16"
         >
-          <Link to="/shop">
-            <Button className="btn-hero group">
-              View All Fragrances
-              <ArrowRight className="ml-3 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </Button>
-          </Link>
+          <Button 
+            onClick={() => window.location.href = '/shop'} 
+            className="btn-hero group"
+          >
+            View All Fragrances
+            <ArrowRight className="ml-3 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+          </Button>
         </motion.div>
       </div>
 
