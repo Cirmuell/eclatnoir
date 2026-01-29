@@ -1,4 +1,4 @@
-import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
+import { X, Plus, Minus, ShoppingBag, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CartItem } from '@/types/product';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -21,6 +21,14 @@ export const ShoppingCart = ({
   onCheckout 
 }: ShoppingCartProps) => {
   const totalAmount = cartItems.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+
+  const handleDecrease = (productId: string, currentQuantity: number) => {
+    if (currentQuantity <= 1) {
+      onRemoveItem(productId);
+    } else {
+      onUpdateQuantity(productId, currentQuantity - 1);
+    }
+  };
 
   return (
     <AnimatePresence>
@@ -71,74 +79,70 @@ export const ShoppingCart = ({
                 </div>
               ) : (
                 <div className="space-y-6">
-                  {cartItems.map((item, index) => (
-                    <motion.div 
-                      key={item.product.id}
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                      className="flex gap-4 pb-6 border-b border-border/50"
-                    >
-                      <div className="w-20 h-24 flex-shrink-0 overflow-hidden">
-                        <img 
-                          src={item.product.image} 
-                          alt={item.product.name}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      
-                      <div className="flex-1 min-w-0">
-                        <p className="text-accent text-[10px] uppercase tracking-widest mb-1">
-                          {item.product.scent}
-                        </p>
-                        <h4 className="font-display text-sm mb-1 truncate">
-                          {item.product.name}
-                        </h4>
-                        {item.product.size && (
-                          <p className="text-muted-foreground text-xs mb-2">
-                            {item.product.size}
-                          </p>
-                        )}
-                        
-                        {/* Quantity Controls */}
-                        <div className="flex items-center space-x-3">
-                          <Button
-                            size="icon"
-                            variant="outline"
-                            className="h-7 w-7 border-border/50"
-                            onClick={() => onUpdateQuantity(item.product.id, Math.max(0, item.quantity - 1))}
-                          >
-                            <Minus className="h-3 w-3" />
-                          </Button>
-                          <span className="w-8 text-center text-sm">
-                            {item.quantity}
-                          </span>
-                          <Button
-                            size="icon"
-                            variant="outline"
-                            className="h-7 w-7 border-border/50"
-                            onClick={() => onUpdateQuantity(item.product.id, item.quantity + 1)}
-                          >
-                            <Plus className="h-3 w-3" />
-                          </Button>
+                  <AnimatePresence mode="popLayout">
+                    {cartItems.map((item, index) => (
+                      <motion.div 
+                        key={item.product.id}
+                        layout
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -20, height: 0, marginBottom: 0 }}
+                        transition={{ delay: index * 0.05 }}
+                        className="flex gap-4 pb-6 border-b border-border/50"
+                      >
+                        <div className="w-20 h-24 flex-shrink-0 overflow-hidden">
+                          <img 
+                            src={item.product.image} 
+                            alt={item.product.name}
+                            className="w-full h-full object-cover"
+                          />
                         </div>
-                      </div>
-                      
-                      <div className="text-right flex flex-col justify-between">
-                        <p className="font-light text-lg">
-                          ${(item.product.price * item.quantity).toFixed(0)}
-                        </p>
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                          onClick={() => onRemoveItem(item.product.id)}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </motion.div>
-                  ))}
+                        
+                        <div className="flex-1 min-w-0">
+                          <p className="text-accent text-[10px] uppercase tracking-widest mb-1">
+                            {item.product.scent}
+                          </p>
+                          <h4 className="font-display text-sm mb-1 truncate">
+                            {item.product.name}
+                          </h4>
+                          {item.product.size && (
+                            <p className="text-muted-foreground text-xs mb-2">
+                              {item.product.size}
+                            </p>
+                          )}
+                          
+                          {/* Quantity Controls */}
+                          <div className="flex items-center space-x-3">
+                            <Button
+                              size="icon"
+                              variant="outline"
+                              className="h-7 w-7 border-border/50"
+                              onClick={() => handleDecrease(item.product.id, item.quantity)}
+                            >
+                              <Minus className="h-3 w-3" />
+                            </Button>
+                            <span className="w-8 text-center text-sm">
+                              {item.quantity}
+                            </span>
+                            <Button
+                              size="icon"
+                              variant="outline"
+                              className="h-7 w-7 border-border/50"
+                              onClick={() => onUpdateQuantity(item.product.id, item.quantity + 1)}
+                            >
+                              <Plus className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        </div>
+                        
+                        <div className="text-right">
+                          <p className="font-light text-lg">
+                            ${(item.product.price * item.quantity).toFixed(0)}
+                          </p>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
                 </div>
               )}
             </div>
