@@ -8,8 +8,6 @@ import heroImage from '@/assets/hero-perfume.jpg';
 
 export const HeroSection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isMuted, setIsMuted] = useState(true);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   
   const { scrollYProgress } = useScroll({
@@ -40,13 +38,6 @@ export const HeroSection = () => {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [mouseX, mouseY]);
 
-  const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
-    }
-  };
-
   return (
     <section 
       ref={containerRef}
@@ -59,12 +50,11 @@ export const HeroSection = () => {
       >
         {/* Video Element */}
         <video
-          ref={videoRef}
           src={brandVideo}
           poster={heroImage}
           autoPlay
           loop
-          muted={isMuted}
+          muted
           playsInline
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -195,17 +185,6 @@ export const HeroSection = () => {
           <ChevronDown className="h-4 w-4" />
         </motion.div>
       </motion.div>
-
-      {/* Sound Toggle Button */}
-      <motion.button
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2 }}
-        onClick={toggleMute}
-        className="absolute bottom-6 right-6 z-20 w-10 h-10 flex items-center justify-center text-foreground/40 hover:text-accent transition-colors border border-foreground/20 hover:border-accent/50"
-      >
-        {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-      </motion.button>
 
       {/* Decorative Frame */}
       <div className="absolute inset-4 sm:inset-8 border border-accent/10 pointer-events-none z-[1]" />
