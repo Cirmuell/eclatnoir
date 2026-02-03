@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { supabase } from '@/integrations/supabase/client';
 import { DataTable, Column } from '@/components/admin/DataTable';
+import { ProductImageUpload } from '@/components/admin/ProductImageUpload';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -35,6 +36,7 @@ interface Product {
   stock_quantity: number;
   low_stock_threshold: number;
   image_url: string | null;
+  images?: string[];
   scent: string | null;
   intensity: string | null;
   is_active: boolean;
@@ -52,6 +54,7 @@ const emptyProduct: Partial<Product> = {
   stock_quantity: 0,
   low_stock_threshold: 10,
   image_url: '',
+  images: [],
   scent: '',
   intensity: 'Moderate',
   is_active: true,
@@ -394,15 +397,15 @@ export default function AdminProducts() {
               </div>
             </div>
 
-            <div>
-              <Label htmlFor="image_url">Image URL</Label>
-              <Input
-                id="image_url"
-                value={editingProduct.image_url || ''}
-                onChange={(e) => setEditingProduct({ ...editingProduct, image_url: e.target.value })}
-                placeholder="https://..."
-              />
-            </div>
+            <ProductImageUpload
+              images={editingProduct.images || (editingProduct.image_url ? [editingProduct.image_url] : [])}
+              onImagesChange={(images) => setEditingProduct({ 
+                ...editingProduct, 
+                images,
+                image_url: images[0] || '' 
+              })}
+              maxImages={5}
+            />
 
             <div className="grid grid-cols-2 gap-4">
               <div>
