@@ -67,16 +67,23 @@ const Orders = () => {
         .from('orders')
         .select(`*, order_items (*)`)
         .or(`id.eq.${trackingSearch},tracking_number.ilike.%${trackingSearch}%`)
-        .single();
+        .maybeSingle();
 
-      if (error || !data) {
+      if (error) {
+        console.error('Order search error:', error);
+        setSearchError('An error occurred while searching. Please try again.');
+        return;
+      }
+
+      if (!data) {
         setSearchError('Order not found. Please check your order ID or tracking number.');
         return;
       }
 
       setSearchResult(data);
     } catch (error: any) {
-      setSearchError('Order not found. Please check your order ID or tracking number.');
+      console.error('Order search error:', error);
+      setSearchError('An error occurred while searching. Please try again.');
     }
   };
 
