@@ -105,12 +105,12 @@ export const Header = ({ cartItemCount, onCartClick }: HeaderProps) => {
             </button>
 
             {/* Desktop Navigation - Left */}
-            <nav className="hidden md:flex items-center space-x-8 lg:space-x-12 flex-1">
+            <nav className="hidden md:flex items-center gap-6 lg:gap-10 flex-1">
               {navLinks.slice(0, 2).map((link) => (
                 <Link 
                   key={link.href}
                   to={link.href} 
-                  className="btn-ghost-luxury"
+                  className="btn-ghost-luxury whitespace-nowrap"
                 >
                   {link.label}
                 </Link>
@@ -126,25 +126,25 @@ export const Header = ({ cartItemCount, onCartClick }: HeaderProps) => {
             </Link>
 
             {/* Desktop Navigation - Right */}
-            <nav className="hidden md:flex items-center space-x-8 lg:space-x-12 flex-1 justify-end">
-              <Link to="/about" className="btn-ghost-luxury">
+            <nav className="hidden md:flex items-center gap-4 lg:gap-6 flex-1 justify-end">
+              <Link to="/about" className="btn-ghost-luxury whitespace-nowrap">
                 Maison
               </Link>
               <Link to="/profile">
                 <Button 
                   variant="ghost" 
                   size="icon" 
-                  className="text-foreground/80 hover:text-foreground hover:bg-accent/20 transition-colors w-10 h-10"
+                  className="text-foreground/80 hover:text-foreground hover:bg-accent/20 transition-colors w-9 h-9"
                 >
                   <User className="h-4 w-4" />
                 </Button>
               </Link>
-              <ProductSearch className="w-64" />
+              <ProductSearch className="w-48 lg:w-56" />
               <Button 
                 variant="ghost" 
                 size="icon" 
                 onClick={onCartClick}
-                className="relative text-foreground/80 hover:text-accent transition-colors w-10 h-10"
+                className="relative text-foreground/80 hover:text-accent transition-colors w-9 h-9"
               >
                 <ShoppingBag className="h-4 w-4" />
                 {cartItemCount > 0 && (
