@@ -24,6 +24,23 @@ import {
 } from '@/components/ui/select';
 import { Edit, Trash2, Image as ImageIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { z } from 'zod';
+
+const productSchema = z.object({
+  name: z.string().trim().min(1, 'Name is required').max(200, 'Name must be under 200 characters'),
+  description: z.string().trim().max(5000, 'Description must be under 5000 characters').nullable().optional(),
+  price: z.number().min(0, 'Price must be positive').max(999999, 'Price too large'),
+  cost_price: z.number().min(0, 'Cost must be positive').max(999999, 'Cost too large').nullable().optional(),
+  sku: z.string().trim().max(50, 'SKU must be under 50 characters').nullable().optional(),
+  category: z.enum(['perfume', 'collection', 'gift-set']),
+  stock_quantity: z.number().int('Must be a whole number').min(0, 'Cannot be negative').max(999999, 'Too large'),
+  low_stock_threshold: z.number().int('Must be a whole number').min(0, 'Cannot be negative').max(999999, 'Too large'),
+  image_url: z.string().max(2048).nullable().optional(),
+  scent: z.string().trim().max(200, 'Scent must be under 200 characters').nullable().optional(),
+  intensity: z.enum(['Light', 'Moderate', 'Intense', 'Very Intense']).nullable().optional(),
+  is_active: z.boolean(),
+  featured: z.boolean(),
+});
 
 interface Product {
   id: string;
@@ -67,6 +84,7 @@ export default function AdminProducts() {
   const [showEditor, setShowEditor] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Partial<Product>>(emptyProduct);
   const [isEditing, setIsEditing] = useState(false);
+  const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
   const { toast } = useToast();
 
   useEffect(() => {
@@ -95,51 +113,58 @@ export default function AdminProducts() {
   };
 
   const handleSave = async () => {
+    // Validate inputs
+    const result = productSchema.safeParse({
+      name: editingProduct.name,
+      description: editingProduct.description || null,
+      price: editingProduct.price ?? 0,
+      cost_price: editingProduct.cost_price ?? null,
+      sku: editingProduct.sku || null,
+      category: editingProduct.category || 'perfume',
+      stock_quantity: editingProduct.stock_quantity ?? 0,
+      low_stock_threshold: editingProduct.low_stock_threshold ?? 10,
+      image_url: editingProduct.image_url || null,
+      scent: editingProduct.scent || null,
+      intensity: editingProduct.intensity || null,
+      is_active: editingProduct.is_active ?? true,
+      featured: editingProduct.featured ?? false,
+    });
+
+    if (!result.success) {
+      const errors: Record<string, string> = {};
+      result.error.errors.forEach((err) => {
+        const field = err.path[0]?.toString();
+        if (field) errors[field] = err.message;
+      });
+      setValidationErrors(errors);
+      toast({
+        title: 'Validation Error',
+        description: 'Please fix the highlighted fields',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    setValidationErrors({});
+    const validated = result.data;
+
     try {
       if (isEditing && editingProduct.id) {
         const { error } = await supabase
           .from('products')
-          .update({
-            name: editingProduct.name,
-            description: editingProduct.description,
-            price: editingProduct.price,
-            cost_price: editingProduct.cost_price,
-            sku: editingProduct.sku,
-            category: editingProduct.category,
-            stock_quantity: editingProduct.stock_quantity,
-            low_stock_threshold: editingProduct.low_stock_threshold,
-            image_url: editingProduct.image_url,
-            scent: editingProduct.scent,
-            intensity: editingProduct.intensity,
-            is_active: editingProduct.is_active,
-            featured: editingProduct.featured,
-          })
+          .update(validated)
           .eq('id', editingProduct.id);
 
         if (error) throw error;
 
         setProducts(products.map(p =>
-          p.id === editingProduct.id ? { ...p, ...editingProduct } as Product : p
+          p.id === editingProduct.id ? { ...p, ...validated } as Product : p
         ));
         toast({ title: 'Product Updated', description: 'Product has been updated successfully' });
       } else {
         const { data, error } = await supabase
           .from('products')
-          .insert([{
-            name: editingProduct.name,
-            description: editingProduct.description,
-            price: editingProduct.price,
-            cost_price: editingProduct.cost_price,
-            sku: editingProduct.sku,
-            category: editingProduct.category,
-            stock_quantity: editingProduct.stock_quantity,
-            low_stock_threshold: editingProduct.low_stock_threshold,
-            image_url: editingProduct.image_url,
-            scent: editingProduct.scent,
-            intensity: editingProduct.intensity,
-            is_active: editingProduct.is_active,
-            featured: editingProduct.featured,
-          }])
+          .insert([validated as any])
           .select()
           .single();
 
@@ -257,6 +282,7 @@ export default function AdminProducts() {
             onClick={() => {
               setEditingProduct(product);
               setIsEditing(true);
+              setValidationErrors({});
               setShowEditor(true);
             }}
           >
@@ -294,6 +320,7 @@ export default function AdminProducts() {
         onAdd={() => {
           setEditingProduct(emptyProduct);
           setIsEditing(false);
+          setValidationErrors({});
           setShowEditor(true);
         }}
         addLabel="Add Product"
@@ -310,12 +337,15 @@ export default function AdminProducts() {
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label htmlFor="name">Product Name</Label>
+                <Label htmlFor="name">Product Name *</Label>
                 <Input
                   id="name"
                   value={editingProduct.name || ''}
                   onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
+                  maxLength={200}
+                  className={validationErrors.name ? 'border-destructive' : ''}
                 />
+                {validationErrors.name && <p className="text-sm text-destructive mt-1">{validationErrors.name}</p>}
               </div>
               <div>
                 <Label htmlFor="sku">SKU</Label>
@@ -323,7 +353,10 @@ export default function AdminProducts() {
                   id="sku"
                   value={editingProduct.sku || ''}
                   onChange={(e) => setEditingProduct({ ...editingProduct, sku: e.target.value })}
+                  maxLength={50}
+                  className={validationErrors.sku ? 'border-destructive' : ''}
                 />
+                {validationErrors.sku && <p className="text-sm text-destructive mt-1">{validationErrors.sku}</p>}
               </div>
             </div>
 
@@ -334,7 +367,10 @@ export default function AdminProducts() {
                 value={editingProduct.description || ''}
                 onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })}
                 rows={3}
+                maxLength={5000}
+                className={validationErrors.description ? 'border-destructive' : ''}
               />
+              {validationErrors.description && <p className="text-sm text-destructive mt-1">{validationErrors.description}</p>}
             </div>
 
             <div className="grid grid-cols-3 gap-4">
@@ -344,9 +380,13 @@ export default function AdminProducts() {
                   id="price"
                   type="number"
                   step="0.01"
+                  min="0"
+                  max="999999"
                   value={editingProduct.price || 0}
-                  onChange={(e) => setEditingProduct({ ...editingProduct, price: parseFloat(e.target.value) })}
+                  onChange={(e) => setEditingProduct({ ...editingProduct, price: parseFloat(e.target.value) || 0 })}
+                  className={validationErrors.price ? 'border-destructive' : ''}
                 />
+                {validationErrors.price && <p className="text-sm text-destructive mt-1">{validationErrors.price}</p>}
               </div>
               <div>
                 <Label htmlFor="cost_price">Cost Price ($)</Label>
