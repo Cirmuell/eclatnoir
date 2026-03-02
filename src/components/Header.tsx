@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ShoppingBag, Search, User } from 'lucide-react';
+import siteLogo from '@/assets/site-logo.png';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ProductSearch } from './ProductSearch';
@@ -119,10 +120,7 @@ export const Header = ({ cartItemCount, onCartClick }: HeaderProps) => {
 
             {/* Logo */}
             <Link to="/" className="flex-shrink-0">
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold tracking-wide">
-                <span className="text-gradient-gold">ÉCLAT</span>
-                <span className="text-foreground/80 font-light ml-1">NOIR</span>
-              </h1>
+              <img src={siteLogo} alt="Éclat Noir" className="h-8 md:h-10 w-auto" />
             </Link>
 
             {/* Desktop Navigation - Right */}
