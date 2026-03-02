@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShoppingBag, Search, User } from 'lucide-react';
+import { ShoppingBag, Search, User, X } from 'lucide-react';
 import siteLogo from '@/assets/site-logo.png';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -13,7 +13,9 @@ interface HeaderProps {
 
 export const Header = ({ cartItemCount, onCartClick }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -26,7 +28,21 @@ export const Header = ({ cartItemCount, onCartClick }: HeaderProps) => {
 
   useEffect(() => {
     setIsMenuOpen(false);
+    setIsSearchOpen(false);
   }, [location]);
+
+  // Close search on click outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(event.target as Node)) {
+        setIsSearchOpen(false);
+      }
+    };
+    if (isSearchOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isSearchOpen]);
 
   // Prevent body scroll when menu is open
   useEffect(() => {
@@ -137,7 +153,31 @@ export const Header = ({ cartItemCount, onCartClick }: HeaderProps) => {
                   <User className="h-4 w-4" />
                 </Button>
               </Link>
-              <ProductSearch className="w-48 lg:w-56" />
+              <div ref={searchContainerRef} className="relative">
+                <AnimatePresence>
+                  {isSearchOpen ? (
+                    <motion.div
+                      initial={{ width: 0, opacity: 0 }}
+                      animate={{ width: 220, opacity: 1 }}
+                      exit={{ width: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <ProductSearch className="w-full" />
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+                {!isSearchOpen && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => setIsSearchOpen(true)}
+                    className="text-foreground/80 hover:text-foreground hover:bg-accent/20 transition-colors w-9 h-9"
+                  >
+                    <Search className="h-4 w-4" />
+                  </Button>
+                )}
+              </div>
               <Button 
                 variant="ghost" 
                 size="icon" 
